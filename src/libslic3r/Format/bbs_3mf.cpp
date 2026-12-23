@@ -4626,7 +4626,7 @@ void PlateData::parse_filament_info(GCodeProcessorResult *result)
         } else if (m_curr_metadata_name == BBL_APPLICATION_TAG) {
             // Generator application of the 3MF.
             // SLIC3R_APP_KEY - SLIC3R_VERSION
-            if (boost::starts_with(m_curr_characters, "BambuStudio-")) {
+            if (boost::starts_with(m_curr_characters, "BambuStudio-") || boost::starts_with(m_curr_characters, "ATLASStudio-")) { // ATLAS: both names have 12 characters
                 m_is_bbl_3mf = true;
                 m_bambuslicer_generator_version = Semver::parse(m_curr_characters.substr(12));
             }
