@@ -1,4 +1,5 @@
 #include "MainFrame.hpp"
+#include "slic3r/ATLAS/AtlasDialog.hpp" // ATLAS
 #include "GLToolbar.hpp"
 #include <wx/panel.h>
 #include <wx/notebook.h>
@@ -3030,6 +3031,8 @@ static const wxString sep_space = "";
 static wxMenu* generate_help_menu()
 {
     wxMenu* helpMenu = new wxMenu();
+    append_menu_item(helpMenu, wxID_ANY, "ATLAS account", "Sign in to ATLAS or sign out", [](wxCommandEvent &) { Atlas::show_account(nullptr); }); // ATLAS
+    helpMenu->AppendSeparator();
 #ifdef __WINDOWS__
     // shortcut key
     auto alt = GUI::shortkey_alt_prefix();

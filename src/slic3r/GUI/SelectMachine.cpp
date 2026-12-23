@@ -51,6 +51,7 @@
 #include "libslic3r/Print.hpp"
 
 #include "../Utils/BBLUtil.hpp"
+#include "slic3r/ATLAS/AtlasDialog.hpp" // ATLAS
 
 #include <wx/display.h>
 #include <wx/progdlg.h>
@@ -1109,6 +1110,8 @@ SelectMachineDialog::SelectMachineDialog(Plater *plater)
 
     wxBoxSizer *sizer_main = new wxBoxSizer(wxVERTICAL);
     sizer_main->Add(m_scroll_area, 1, wxEXPAND, 0);
+    m_atlas_row = Atlas::print_row(this); // ATLAS: who is printing
+    sizer_main->Add(m_atlas_row, 0, wxALIGN_CENTER | wxBOTTOM, FromDIP(10));
     sizer_main->Add(m_simplebook, 0, wxALIGN_CENTER, 0);
     sizer_main->Add(0, 0, 0, wxTOP, FromDIP(10));
     sizer_main->Add(m_sw_print_failed_info, 0, wxALIGN_CENTER, 0);
@@ -6372,6 +6375,7 @@ void SelectMachineDialog::sys_color_changed()
 bool SelectMachineDialog::Show(bool show)
 {
     if (show) {
+        Atlas::refresh_row(m_atlas_row); // ATLAS
         EnableEditing(true);
         m_options_other->Show();
         m_refresh_timer->Start(LIST_REFRESH_INTERVAL);

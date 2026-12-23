@@ -1,5 +1,6 @@
 #include "libslic3r/Technologies.hpp"
 #include "GUI_App.hpp"
+#include "slic3r/ATLAS/AtlasTicket.hpp" // ATLAS
 #include "WebViewSecurity.hpp"
 #include "BindDialog.hpp"
 #include "GUI_Init.hpp"
@@ -1544,6 +1545,8 @@ void GUI_App::post_init()
             std::string network_ver = Slic3r::NetworkAgent::get_version();
             bool        sys_preset  = app_config->get("sync_system_preset") == "true";
             this->preset_updater->sync(http_url, language, network_ver, sys_preset ? preset_bundle : nullptr);
+
+            Atlas::start(); // ATLAS: print tickets that are still waiting
 
             //BBS: check new version
             this->check_new_version();

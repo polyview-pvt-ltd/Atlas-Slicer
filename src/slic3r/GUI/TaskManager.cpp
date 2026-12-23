@@ -1,4 +1,5 @@
 #include "TaskManager.hpp"
+#include "slic3r/ATLAS/AtlasTicket.hpp" // ATLAS
 
 #include "libslic3r/Thread.hpp"
 #include "nlohmann/json.hpp"
@@ -225,7 +226,14 @@ int TaskManager::schedule(TaskStateInfo* task)
 #if 0
             int result = start_print_test(task->get_params(), task->update_status_fn, task->cancel_fn, task->wait_fn);
 #else
-            int result = m_agent->start_print(task->get_params(), task->update_status_fn, task->cancel_fn, task->wait_fn);
+            const BBL::PrintParams atlas_params = task->get_params(); // ATLAS: a ticket for each printer
+            Atlas::Job atlas_job;
+            atlas_job.serial = atlas_params.dev_id; atlas_job.name = atlas_params.project_name; atlas_job.file = atlas_params.filename;
+            atlas_job.plate = atlas_params.plate_index; atlas_job.way = "cloud"; atlas_job.plugin = NetworkAgent::get_version();
+            Atlas::Ticket atlas_ticket(atlas_job);
+            auto atlas_wait = [task, &atlas_ticket](int status, std::string info) { atlas_ticket.heard(info); return task->wait_fn ? task->wait_fn(status, info) : true; };
+            int result = m_agent->start_print(task->get_params(), task->update_status_fn, task->cancel_fn, atlas_wait);
+            atlas_ticket.done(result == 0);
 #endif
             if (result == 0) {
                 last_sent_timestamp = std::chrono::system_clock::now();

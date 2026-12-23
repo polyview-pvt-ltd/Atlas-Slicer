@@ -1,4 +1,5 @@
 #include "PrintJob.hpp"
+#include "slic3r/ATLAS/AtlasTicket.hpp" // ATLAS
 #include <regex>
 #include <algorithm>
 #include <chrono>
@@ -584,7 +585,10 @@ void PrintJob::process()
     DeviceManager* dev = wxGetApp().getDeviceManager();
     MachineObject* obj = dev->get_selected_machine();
 
-    auto wait_fn = [this, curr_percent, &obj](int state, std::string job_info) {
+    std::unique_ptr<Atlas::Ticket> atlas_ticket; // ATLAS: who prints what, for the print log
+
+    auto wait_fn = [this, curr_percent, &obj, &atlas_ticket](int state, std::string job_info) {
+            if (atlas_ticket) atlas_ticket->heard(job_info); // ATLAS
             BOOST_LOG_TRIVIAL(info) << "print_job: get_job_info = " << job_info;
 
             if (!obj->is_support_wait_sending_finish) {
@@ -756,6 +760,15 @@ void PrintJob::process()
         return normalized_status == "IDLE" || normalized_status == "FINISH" || normalized_status == "FAILED";
     };
 
+    if (!m_add_to_print_queue) { // ATLAS
+        Atlas::Job job;
+        job.serial = params.dev_id; job.name = params.project_name; job.plate = params.plate_index;
+        job.way    = m_print_type == "from_sdcard_view" ? "storage" : params.connection_type == "lan" ? "lan" : "cloud";
+        job.file   = m_print_type == "from_sdcard_view" ? std::string() : params.filename;
+        job.plugin = NetworkAgent::get_version();
+        atlas_ticket = std::make_unique<Atlas::Ticket>(job);
+    }
+
     if (m_add_to_print_queue) {
         this->update_status(curr_percent, _L("Adding print job to queue"));
         std::string queue_response;
@@ -824,6 +837,7 @@ void PrintJob::process()
             return;
         }
     }
+    if (atlas_ticket) atlas_ticket->done(result >= 0); // ATLAS
 
     if (result < 0) {
         curr_percent = -1;
@@ -940,8 +954,21 @@ void PrintJob::process_queue_print()
                       _L("Sending print job through cloud service"));
     };
     const auto cancel_fn = [this]() { return was_canceled(); };
+    Atlas::Job atlas_job; // ATLAS: the sliced file is in Bambu's cloud; what the plate says is enough
+    atlas_job.serial = params.dev_id; atlas_job.name = params.project_name; atlas_job.plate = params.plate_index;
+    atlas_job.way = "cloud"; atlas_job.plugin = NetworkAgent::get_version();
+    if (const auto &plate = m_queue_print_context->plate_data) {
+        atlas_job.known.secs = std::max(0l, std::atol(plate->gcode_prediction.c_str()));
+        for (const FilamentInfo &f : plate->slice_filaments_info) {
+            Atlas::Filament x;
+            x.index = f.id; x.material = f.type; x.colour = f.color; x.mg = (long) (std::max(0.f, f.used_g) * 1000 + 0.5f);
+            atlas_job.known.filaments.push_back(x);
+        }
+    }
+    Atlas::Ticket atlas_ticket(atlas_job);
     const int result = agent->start_print_queue_task(
         {m_queue_print_context->model_id, m_queue_print_context->profile_id, params}, update_fn, cancel_fn, nullptr);
+    atlas_ticket.done(result >= 0);
 
     if (result < 0) {
         const wxString message = result == BAMBU_NETOWRK_ERR_PRINT_SP_ENC_FLAG_NOT_READY

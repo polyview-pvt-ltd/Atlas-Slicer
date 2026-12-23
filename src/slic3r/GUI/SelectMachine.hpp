@@ -422,6 +422,7 @@ protected:
     wxHyperlinkCtrl*                    m_link_network_state{ nullptr };
     wxSimplebook*                       m_rename_switch_panel{nullptr};
     wxSimplebook*                       m_simplebook{nullptr};
+    wxWindow*                           m_atlas_row{ nullptr }; // ATLAS
     wxStaticText*                       m_rename_text{nullptr};
     Label*                              m_stext_time{ nullptr };
     Label*                              m_time_estimate_tip{ nullptr };

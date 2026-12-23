@@ -607,6 +607,14 @@ set(SLIC3R_GUI_SOURCES
     GUI/MinorsLogoutDialog.hpp
     GUI/BonjourDialog.cpp
     GUI/BonjourDialog.hpp
+    ATLAS/AtlasAccount.cpp
+    ATLAS/AtlasAccount.hpp
+    ATLAS/AtlasDialog.cpp
+    ATLAS/AtlasDialog.hpp
+    ATLAS/AtlasEstimate.cpp
+    ATLAS/AtlasEstimate.hpp
+    ATLAS/AtlasTicket.cpp
+    ATLAS/AtlasTicket.hpp
     GUI/BindDialog.cpp
     GUI/BindDialog.hpp
     GUI/PartSkipCommon.hpp
@@ -924,6 +932,10 @@ endif()
 
 if (SLIC3R_STATIC AND NOT SLIC3R_STATIC_EXCLUDE_CURL AND UNIX AND NOT APPLE)
     target_compile_definitions(libslic3r_gui PRIVATE OPENSSL_CERT_OVERRIDE)
+endif ()
+
+if (WIN32)
+    target_link_libraries(libslic3r_gui Crypt32) # ATLAS: the saved sign-in is protected by Windows
 endif ()
 
 if (SLIC3R_PCH AND NOT SLIC3R_SYNTAXONLY)
