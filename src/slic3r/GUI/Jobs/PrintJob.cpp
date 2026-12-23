@@ -1,4 +1,5 @@
 #include "PrintJob.hpp"
+#include "slic3r/ATLAS/AtlasLan.hpp" // ATLAS
 #include "slic3r/ATLAS/AtlasTicket.hpp" // ATLAS
 #include <regex>
 #include <algorithm>
@@ -231,8 +232,27 @@ void PrintJob::process()
     params.username = "bblp";
     params.password = m_access_code;
 
+    // ATLAS: this printer is in LAN Only mode and gets the print straight from us, not through the plug-in
+    const bool atlas_direct = !m_add_to_print_queue && this->connection_type == "lan" && m_print_type == "from_normal" && Atlas::lan_direct(m_dev_id);
+    std::string atlas_text;
+    bool        atlas_unsure = false; // the start command went out, but nobody knows whether the print runs
+    if (atlas_direct) {
+        Atlas::LanJob job;
+        job.ip = m_dev_ip; job.serial = m_dev_id; job.code = m_access_code;
+        update_status(curr_percent, _L("Sending print job over LAN"));
+        const Atlas::LanAnswer a = Atlas::lan_check(job, [this] { return was_canceled(); });
+        if (a.how == Atlas::Lan::WrongCode) {
+            if (m_enter_ip_address_fun_fail) m_enter_ip_address_fun_fail(); // a calibration has none
+            else show_error_info(from_u8(a.text), 0, "", "");
+            m_job_finished = true;
+            return;
+        }
+        if (a.how == Atlas::Lan::Canceled) { update_status(0, PRINT_CANCELED_STR); return; }
+        if (a.how != Atlas::Lan::Ok) { show_error_info(from_u8(a.text), 0, "", ""); return; }
+    }
+
     // check access code and ip address
-    if (this->connection_type == "lan" && m_print_type == "from_normal") {
+    if (!atlas_direct && this->connection_type == "lan" && m_print_type == "from_normal") {
         bool emmc_ok = false;
         bool ftp_ok = false;
         if (could_emmc_print) {
@@ -827,6 +847,24 @@ void PrintJob::process()
                 }
             }
         }
+    } else if (atlas_direct) { // ATLAS
+        Atlas::LanJob job;
+        job.ip = params.dev_ip; job.serial = params.dev_id; job.code = params.password;
+        job.file = params.filename; job.name = params.project_name; job.from = wxGetApp().app_config->get("slicer_uuid"); job.plate = params.plate_index;
+        job.internal = this->could_emmc_print; job.stick = this->has_sdcard;
+        job.ams = params.ams_mapping; job.ams2 = params.ams_mapping2; job.nozzles = params.nozzle_mapping; job.bed = params.task_bed_type;
+        job.level = params.task_bed_leveling; job.flow = params.task_flow_cali; job.vibration = params.task_vibration_cali; job.inspect = params.task_layer_inspect;
+        job.timelapse = params.task_record_timelapse; job.timelapse_internal = params.task_timelapse_use_internal;
+        job.use_ams = params.task_use_ams; job.change_assist = params.task_ext_change_assist;
+        job.auto_level = params.auto_bed_leveling; job.auto_flow = params.auto_flow_cali; job.auto_offset = params.auto_offset_cali; job.manual_cali = params.extruder_cali_manual_mode;
+        const Atlas::LanAnswer a = Atlas::lan_print(job, [&update_fn](int stage, int percent) {
+            update_fn(stage, percent, stage == BBL::PrintingStageUpload ? std::to_string(percent) + "%" : std::string());
+        }, cancel_fn);
+        atlas_text = a.text;
+        atlas_unsure = a.how == Atlas::Lan::Unsure;
+        if (atlas_unsure) wxGetApp().CallAfter([t = a.text] { show_error(nullptr, from_u8(t)); }); // the sending window may close: this must be seen
+        result = a.how == Atlas::Lan::Ok ? 0 : a.how == Atlas::Lan::Canceled ? BAMBU_NETWORK_ERR_CANCELED : BAMBU_NETWORK_ERR_PRINT_LP_PUBLISH_MSG_FAILED;
+        if (result == 0) update_fn(BBL::PrintingStageFinished, 0, "3");
     } else {
         if (this->has_sdcard || this->could_emmc_print) {
             attempt_route = SendAttemptRoute::Default;
@@ -837,7 +875,7 @@ void PrintJob::process()
             return;
         }
     }
-    if (atlas_ticket) atlas_ticket->done(result >= 0); // ATLAS
+    if (atlas_ticket) atlas_ticket->done(result >= 0 || atlas_unsure); // ATLAS
 
     if (result < 0) {
         curr_percent = -1;
@@ -862,6 +900,7 @@ void PrintJob::process()
         } else {
             msg_text = SEND_PRINT_FAILED_STR;
         }
+        if (!atlas_text.empty()) msg_text = from_u8(atlas_text); // ATLAS
 
         if (use_cloud_error_snapshot && result != BAMBU_NETWORK_ERR_CANCELED)
             restore_cloud_error_info();

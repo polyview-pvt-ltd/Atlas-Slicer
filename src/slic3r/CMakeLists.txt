@@ -613,6 +613,8 @@ set(SLIC3R_GUI_SOURCES
     ATLAS/AtlasDialog.hpp
     ATLAS/AtlasEstimate.cpp
     ATLAS/AtlasEstimate.hpp
+    ATLAS/AtlasLan.cpp
+    ATLAS/AtlasLan.hpp
     ATLAS/AtlasTicket.cpp
     ATLAS/AtlasTicket.hpp
     GUI/BindDialog.cpp
