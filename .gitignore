@@ -50,3 +50,12 @@ resources/web/device_page_html/
 
 # compare-pages.mjs screenshot / report output
 src/slic3r/GUI/DeviceWeb/DeviceWebHtml/tools/out/
+
+# ATLAS: this repository is public. Built programs, sliced files, logs and private files stay out of it.
+/install-dir*/
+*.gcode.3mf
+*.log
+*.pem
+*.pfx
+.env
+/private/
