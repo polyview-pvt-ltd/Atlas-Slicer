@@ -324,7 +324,7 @@ AboutDialog::AboutDialog()
     text_sizer_horiz->Add( 0, 0, 0, wxLEFT, FromDIP(20));
 
     std::vector<wxString> text_list;
-    text_list.push_back("ATLAS Studio is a changed version of Bambu Studio 02.09.02.65 (2026-12-24). Not made by Bambu Lab."); // ATLAS
+    text_list.push_back("Atlas Slicer is a changed version of Bambu Studio 02.09.02.65 (2026-12-24). Not made by Bambu Lab."); // ATLAS
     text_list.push_back(_L("Bambu Studio is based on PrusaSlicer by PrusaResearch and SuperSlicer by Merill(supermerill)."));
     text_list.push_back(_L("PrusaSlicer is originally based on Slic3r by Alessandro Ranellucci."));
     text_list.push_back(_L("Slic3r was created by Alessandro Ranellucci with the help of many other contributors."));

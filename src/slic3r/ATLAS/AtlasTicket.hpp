@@ -1,4 +1,4 @@
-// ATLAS Studio: the print ticket. One press on Print makes one ticket: who, which job on which printer, how long, how
+// Atlas Slicer: the print ticket. One press on Print makes one ticket: who, which job on which printer, how long, how
 // many grams (also up to each layer). It is kept in a file until ATLAS has it, so nothing is lost while ATLAS is down,
 // and it is only ever sent with the sign-in of the person who pressed Print. Nothing here can stop or delay a print.
 #ifndef slic3r_AtlasTicket_hpp_

@@ -257,7 +257,7 @@ LanAnswer open_free(Link &link, State &was, const LanCancel &cancel)
     char *end = nullptr;
     const unsigned long long bits = std::strtoull(fun.c_str(), &end, 16);
     if (*end || bits >> 29 & 1)
-        return fail("Developer Mode is off on this printer, so it does not take a print from ATLAS Studio. Switch it on at the printer: Settings, LAN Only, Developer Mode.");
+        return fail("Developer Mode is off on this printer, so it does not take a print from Atlas Slicer. Switch it on at the printer: Settings, LAN Only, Developer Mode.");
     if (was.state != "IDLE" && was.state != "FINISH" && was.state != "FAILED")
         return fail("The printer is busy. Nothing was sent.");
     return {Lan::Ok, {}};

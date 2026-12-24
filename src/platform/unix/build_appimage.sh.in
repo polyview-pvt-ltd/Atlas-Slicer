@@ -23,7 +23,7 @@ done
 
 cat <<EOF > @SLIC3R_APP_KEY@.desktop
 [Desktop Entry]
-Name=ATLAS Studio (test)
+Name=Atlas Slicer (test)
 GenericName=3D Printing Software
 Comment=A cutting-edge, feature-rich slicing software.
 Exec=AppRun %U

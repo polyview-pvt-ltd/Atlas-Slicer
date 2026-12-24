@@ -201,7 +201,7 @@ std::string NetworkAgent::get_libpath_in_current_directory(std::string library_n
     }
     std::string file_name_string = boost::nowide::narrow(file_name);
 
-    std::size_t found = file_name_string.find("bambu-studio.exe");
+    std::size_t found = file_name_string.find("atlas-slicer.exe"); // ATLAS: 16 characters, as before
     if (found == (file_name_string.size() - 16)) {
         lib_path = library_name + ".dll";
         lib_path = file_name_string.replace(found, 16, lib_path);

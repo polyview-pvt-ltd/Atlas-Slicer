@@ -1,4 +1,4 @@
-// ATLAS Studio: who is signed in to ATLAS on this computer.
+// Atlas Slicer: who is signed in to ATLAS on this computer.
 // ATLAS is the office stockroom system. The person signs in to it in the browser; this program only gets a token that
 // can do a few fixed things there. It never sees the password. Nothing here touches the Bambu account.
 #ifndef slic3r_AtlasAccount_hpp_

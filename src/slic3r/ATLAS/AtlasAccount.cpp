@@ -142,7 +142,7 @@ static std::string protect(const std::string &s)
 {
 #ifdef _WIN32
     DATA_BLOB in{(DWORD) s.size(), (BYTE *) s.data()}, out{};
-    if (!CryptProtectData(&in, L"ATLAS Studio", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) return {};
+    if (!CryptProtectData(&in, L"Atlas Slicer", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) return {};
     std::string r = hex(out.pbData, out.cbData);
     LocalFree(out.pbData);
     return r;
@@ -284,7 +284,7 @@ bool Account::begin(SignIn &s, const std::string &pc, std::string &error)
     // the number goes into an address that the browser opens: nothing but the letters and digits it is made of
     if (r.status == 200 && !s.id.empty() && s.id.find_first_not_of("0123456789abcdef") == std::string::npos && !s.code.empty()) return true;
     error = r.status == 0 ? "ATLAS can't be reached. Is this computer on the office network?" : text(j, "error");
-    if (error.empty()) error = "This ATLAS does not know ATLAS Studio yet.";
+    if (error.empty()) error = "This ATLAS does not know Atlas Slicer yet.";
     return false;
 }
 

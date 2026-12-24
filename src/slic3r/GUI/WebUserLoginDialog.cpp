@@ -91,7 +91,7 @@ ZUserLogin::ZUserLogin() : wxDialog((wxWindow *) (wxGetApp().mainframe), wxID_AN
 
         BOOST_LOG_TRIVIAL(info) << "login url = " << TargetUrl;
 
-        m_bbl_user_agent = wxString::Format("BBL-Slicer/v%s ATLASStudio", SLIC3R_VERSION);
+        m_bbl_user_agent = wxString::Format("BBL-Slicer/v%s AtlasSlicer", SLIC3R_VERSION);
 
         // set the frame icon
 

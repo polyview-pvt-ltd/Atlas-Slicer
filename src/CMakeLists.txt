@@ -208,7 +208,7 @@ if (WIN32)
     endif()
     target_compile_definitions(BambuStudio_app_gui PRIVATE -DSLIC3R_WRAPPER_NOCONSOLE)
     add_dependencies(BambuStudio_app_gui BambuStudio)
-    set_target_properties(BambuStudio_app_gui PROPERTIES OUTPUT_NAME "bambu-studio")
+    set_target_properties(BambuStudio_app_gui PROPERTIES OUTPUT_NAME "atlas-slicer") # ATLAS: Process.cpp and NetworkAgent.cpp look for this name
     target_link_libraries(BambuStudio_app_gui PRIVATE boost_headeronly)
 endif ()
 

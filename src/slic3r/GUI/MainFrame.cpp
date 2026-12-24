@@ -1351,7 +1351,7 @@ void MainFrame::update_title()
         m_topbar->SetTitle(title);
     // Also reflect the "*" in the window/taskbar title, which set_project_name builds
     // as "<name> - BambuStudio".
-    SetTitle(title + " - ATLAS Studio"); // ATLAS: InstanceCheck.cpp looks for this name
+    SetTitle(title + " - Atlas Slicer"); // ATLAS: InstanceCheck.cpp looks for this name
 #else
     SetTitle(title);
 #ifdef __APPLE__

@@ -1,4 +1,4 @@
-// ATLAS Studio: the window to sign in to ATLAS or out of it, and the line in the Print window that says who prints.
+// Atlas Slicer: the window to sign in to ATLAS or out of it, and the line in the Print window that says who prints.
 #ifndef slic3r_AtlasDialog_hpp_
 #define slic3r_AtlasDialog_hpp_
 

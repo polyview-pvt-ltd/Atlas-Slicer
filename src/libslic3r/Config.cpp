@@ -1494,7 +1494,7 @@ ConfigSubstitutions ConfigBase::load_from_gcode_file(const std::string &file, Fo
                 line_c = skip_word(line_c);
             line_c = skip_whitespaces(line_c);
             // BBS
-            if (strncmp(bambuslicer_gcode_header.c_str(), line_c, strlen(bambuslicer_gcode_header.c_str())) == 0 || strncmp("; BambuStudio", line_c, 13) == 0) { // ATLAS
+            if (strncmp(bambuslicer_gcode_header.c_str(), line_c, strlen(bambuslicer_gcode_header.c_str())) == 0 || strncmp("; BambuStudio", line_c, 13) == 0 || strncmp("; ATLASStudio", line_c, 13) == 0) { // ATLAS: also the official Studio and our former name
                 header_found = true;
                 break;
             }

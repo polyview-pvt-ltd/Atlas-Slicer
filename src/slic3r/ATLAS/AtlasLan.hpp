@@ -1,4 +1,4 @@
-// ATLAS Studio: sends a print straight to a printer in Developer Mode, over the office network, without Bambu's network
+// Atlas Slicer: sends a print straight to a printer in Developer Mode, over the office network, without Bambu's network
 // plug-in giving the start command. Developer Mode is Bambu's own setting on the printer for this; without it the
 // printer asks for signed commands and nothing is sent. One press on Print sends one start command, never a second one.
 #ifndef slic3r_AtlasLan_hpp_

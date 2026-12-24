@@ -1,4 +1,4 @@
-// ATLAS Studio: what a sliced file (.gcode.3mf) says about its print: time, grams, and the grams used up to each layer.
+// Atlas Slicer: what a sliced file (.gcode.3mf) says about its print: time, grams, and the grams used up to each layer.
 // Everything is read from the finished file, so Bambu's slicing code stays untouched. No window and no network here.
 #ifndef slic3r_AtlasEstimate_hpp_
 #define slic3r_AtlasEstimate_hpp_
