@@ -289,7 +289,7 @@ AboutDialog::AboutDialog()
         wxString versionText    = BBL_INTERNAL_TESTING == 1 ? _L("Internal Version") : _L("Beta Version");
         auto     version_string = versionText + " " + std::string(version_text);
 #else
-        auto version_string = _L("Version") + " " + std::string(version_text);
+        auto version_string = wxString(SLIC3R_APP_FULL_NAME) + "  " + _L("Version") + " " + std::string(version_text); // ATLAS
 #endif
         wxStaticText* version = new wxStaticText(this, wxID_ANY, version_string.c_str(), wxDefaultPosition, wxDefaultSize);
         wxFont version_font = GetFont();
@@ -301,19 +301,19 @@ AboutDialog::AboutDialog()
         version_font.SetPointSize(FromDIP(16));
         version->SetFont(version_font);
         version->SetForegroundColour(wxColour("#FFFFFD"));
-        version->SetBackgroundColour(wxColour("#00AF42"));
+        version->SetBackgroundColour(wxColour("#111111")); // ATLAS: as in BambuStudio_about.svg
         vesizer->Add(version, 0, wxALL | wxALIGN_CENTER_HORIZONTAL, FromDIP(5));
 #if BBL_INTERNAL_TESTING
         wxString plugin_version = wxString::Format("Plugin Version: %s", wxGetApp().getAgent() ? wxGetApp().getAgent()->get_version() : "");
         wxStaticText *plugin_version_text = new wxStaticText(this, wxID_ANY, plugin_version, wxDefaultPosition, wxDefaultSize);
         plugin_version_text->SetForegroundColour(wxColour("#FFFFFE"));
-        plugin_version_text->SetBackgroundColour(wxColour("#00AF42"));
+        plugin_version_text->SetBackgroundColour(wxColour("#FF5B21"));
         vesizer->Add(plugin_version_text, 0, wxALL | wxALIGN_CENTER_HORIZONTAL, FromDIP(5));
 
         wxString build_time = wxString::Format("Build Time: %s", std::string(Slic3r::build_time()));
         wxStaticText* build_time_text = new wxStaticText(this, wxID_ANY, build_time, wxDefaultPosition, wxDefaultSize);
         build_time_text->SetForegroundColour(wxColour("#FFFFFE"));
-        build_time_text->SetBackgroundColour(wxColour("#00AF42"));
+        build_time_text->SetBackgroundColour(wxColour("#FF5B21"));
         vesizer->Add(build_time_text, 0, wxALL | wxALIGN_CENTER_HORIZONTAL, FromDIP(5));
 #endif
         vesizer->Add(0, 0, 1, wxEXPAND, FromDIP(5));
@@ -356,7 +356,7 @@ AboutDialog::AboutDialog()
 
     const auto make_link = [this](const wxString &label, const std::string &url) {
         LinkLabel *link = new LinkLabel(this, label, url);
-        link->SeLinkLabelFColour(wxColour("#00AE42"));
+        link->SeLinkLabelFColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
         link->SeLinkLabelBColour(*wxWHITE);
         return link;
     };

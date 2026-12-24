@@ -138,12 +138,12 @@ void MixSupplementFilamentDialog::build_ui(const std::vector<Row>& rows, bool fa
 
     StateColor ok_bg(
         std::pair<wxColour, int>(wxColour(144, 144, 144), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-        std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+        std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+        std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
     StateColor ok_bd(
         std::pair<wxColour, int>(wxColour(144, 144, 144), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
     StateColor ok_text(std::pair<wxColour, int>(wxColour("#FFFFFE"), StateColor::Normal));
 
     m_btn_ok = new Button(this, _L("OK"));

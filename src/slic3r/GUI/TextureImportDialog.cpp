@@ -248,7 +248,7 @@ static void style_param_value_input(TextInput* input)
     const wxColour bd = param_value_input_border();
     input->SetBorderColor(StateColor(
         std::pair<wxColour, int>(bd, StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(0x00, 0xAE, 0x42), StateColor::Hovered),
+        std::pair<wxColour, int>(wxColour(0xFF, 0x5B, 0x21), StateColor::Hovered),
         std::pair<wxColour, int>(bd, StateColor::Normal)));
     input->SetBackgroundColor(StateColor(
         std::pair<wxColour, int>(dark_or(wxColour(0xF0, 0xF0, 0xF1), wxColour(0x40, 0x40, 0x40)), StateColor::Disabled),
@@ -287,7 +287,7 @@ static void set_color_spin_error_border(TextInput* input, bool error)
         const wxColour bd = param_value_input_border();
         input->SetBorderColor(StateColor(
             std::pair<wxColour, int>(bd, StateColor::Disabled),
-            std::pair<wxColour, int>(wxColour(0x00, 0xAE, 0x42), StateColor::Hovered),
+            std::pair<wxColour, int>(wxColour(0xFF, 0x5B, 0x21), StateColor::Hovered),
             std::pair<wxColour, int>(bd, StateColor::Normal)));
     }
     input->Refresh();
@@ -332,7 +332,7 @@ static void set_gap_spin_locked(TextInput* input, bool locked)
         const wxColour bd = param_value_input_border();
         input->SetBorderColor(StateColor(
             std::pair<wxColour, int>(bd, StateColor::Disabled),
-            std::pair<wxColour, int>(wxColour(0x00, 0xAE, 0x42), StateColor::Hovered),
+            std::pair<wxColour, int>(wxColour(0xFF, 0x5B, 0x21), StateColor::Hovered),
             std::pair<wxColour, int>(bd, StateColor::Normal)));
     }
     if (tc)
@@ -376,7 +376,7 @@ static wxColour texture_import_window_border_colour()
 
 static wxColour texture_import_brand_green()
 {
-    return dark_or(wxColour(0, 174, 66), wxColour(61, 203, 115));
+    return dark_or(wxColour(255, 91, 33), wxColour(224, 74, 18));
 }
 
 static wxColour texture_import_muted_text_colour()
@@ -772,7 +772,7 @@ void GreenSliderT<T>::OnPaint(wxPaintEvent&)
         int pen_w = FromDIP(2);
 
         const bool active = IsEnabled() && m_interactive;
-        wxColour greenClr = active ? wxColour(0, 174, 66)
+        wxColour greenClr = active ? wxColour(255, 91, 33)
                                    : dark_or(wxColour(180, 180, 180), wxColour(90, 90, 96));
         wxColour grayClr  = active ? dark_or(wxColour(200, 200, 200), wxColour(90, 90, 96))
                                    : dark_or(wxColour(220, 220, 220), wxColour(70, 70, 76));
@@ -1953,10 +1953,10 @@ public:
         ok_btn->SetMinSize(wxSize(FromDIP(55), FromDIP(24)));
         ok_btn->SetCornerRadius(FromDIP(12));
         StateColor ok_bg(
-            std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-            std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-            std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
-        StateColor ok_bd(std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+            std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+            std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+            std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
+        StateColor ok_bd(std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
         StateColor ok_fg(std::pair<wxColour, int>(wxColour(255, 255, 254), StateColor::Normal));
         ok_btn->SetBackgroundColor(ok_bg);
         ok_btn->SetBorderColor(ok_bd);
@@ -2292,7 +2292,7 @@ private:
             const int y = (m_selected_btn_size.GetHeight() - m_selected_bmp_size.GetHeight()) / 2;
             dc.DrawBitmap(bmp, x, y, true);
         }
-        dc.SetPen(wxPen(wxColour("#00AE42"), 2));
+        dc.SetPen(wxPen(wxColour("#FF5B21"), 2));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
         dc.DrawRectangle(1, 1, m_selected_btn_size.GetWidth() - 1, m_selected_btn_size.GetHeight() - 1);
     }
@@ -3194,7 +3194,7 @@ private:
 
         if (m_add_label) {
             const bool at_limit = add_filament_at_limit();
-            m_add_label->SetForegroundColour(at_limit ? m_header_clr : wxColour(0x00, 0xAE, 0x42));
+            m_add_label->SetForegroundColour(at_limit ? m_header_clr : StateColor::darkModeColorFor(ThemeColor::BrandText));
             m_add_label->SetCursor(wxCursor(at_limit ? wxCURSOR_ARROW : wxCURSOR_HAND));
             if (at_limit)
                 m_add_label->SetToolTip(format_wxstr(
@@ -4079,7 +4079,7 @@ private:
 
         wxGraphicsContext* gc = dc.GetGraphicsContext();
 
-        const wxColour active_fill(0, 174, 66);
+        const wxColour active_fill(255, 91, 33);
         const wxColour inactive_fill = dark_or(wxColour(206, 206, 206), wxColour(0x54, 0x54, 0x5B));
         const wxColour active_text = texture_import_text_colour();
         const wxColour inactive_text = dark_or(wxColour(107, 107, 107), wxColour(0xB3, 0xB3, 0xB5));
@@ -5403,7 +5403,7 @@ void TextureImportDialog::build_preview_panel(wxWindow* parent, wxSizer* sizer)
                                          wxDefaultPosition, FromDIP(wxSize(16, 16)), 0);
         m_hint_icon->SetBackgroundColour(m_caption_row->GetBackgroundColour());
         m_lbl_hint = new Label(m_caption_row, Label::Body_13, m_hint);
-        m_lbl_hint->SetForegroundColour(wxColour("#FF6F00"));
+        m_lbl_hint->SetForegroundColour(wxColour("#C98A00"));
         m_lbl_hint->SetBackgroundColour(m_caption_row->GetBackgroundColour());
         // The dialog client is 800 DIP wide (see the step size setup) with a 12 DIP content margin;
         // the indent, the icon and its gap take 3 + 16 + 3 DIP.
@@ -5666,7 +5666,7 @@ void TextureImportDialog::build_mapping_panel(wxWindow* parent, wxSizer* sizer)
     header_sizer->AddStretchSpacer();
 
     m_lbl_mix_help = new wxStaticText(m_mapping_panel, wxID_ANY, _L("Use official mixing kits →"));
-    m_lbl_mix_help->SetForegroundColour(wxColour(0, 174, 66));
+    m_lbl_mix_help->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
     m_lbl_mix_help->SetFont(Label::Body_12);
     m_lbl_mix_help->SetCursor(wxCursor(wxCURSOR_HAND));
     m_lbl_mix_help->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent&) {
@@ -5712,7 +5712,7 @@ void TextureImportDialog::build_bottom_buttons(wxSizer* sizer)
         texture_import_action_link_font(this), _L("Complete All Filaments"));
     m_unmatched_add_link->SetWindowStyleFlag(
         m_unmatched_add_link->GetWindowStyleFlag() | LB_HYPERLINK);
-    m_unmatched_add_link->SetForegroundColour(wxColour(0, 174, 66));
+    m_unmatched_add_link->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
     m_unmatched_add_link->SetFont(texture_import_action_link_font(this));
     m_unmatched_add_link->SetCursor(wxCursor(wxCURSOR_HAND));
     m_unmatched_add_link->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent&) {
@@ -5990,7 +5990,7 @@ void TextureImportDialog::apply_theme()
         m_unmatched_warning_label->SetBackgroundColour(dialog_bg);
     }
     if (m_unmatched_add_link) {
-        m_unmatched_add_link->SetForegroundColour(wxColour(0, 174, 66));
+        m_unmatched_add_link->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
         m_unmatched_add_link->SetBackgroundColour(dialog_bg);
     }
 
@@ -9961,7 +9961,7 @@ void TextureImportDialog::on_dpi_changed(const wxRect&)
         m_unmatched_warning_label->SetForegroundColour(wxColour(225, 71, 71));
     }
     if (m_unmatched_add_link) {
-        m_unmatched_add_link->SetForegroundColour(wxColour(0, 174, 66));
+        m_unmatched_add_link->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
         m_unmatched_add_link->SetFont(texture_import_action_link_font(this));
     }
     wrap_unmatched_warning_label();

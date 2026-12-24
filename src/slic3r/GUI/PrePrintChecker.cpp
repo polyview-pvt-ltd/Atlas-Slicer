@@ -404,7 +404,7 @@ static wxColour _GetLabelColour(const prePrintInfo& info)
     }
     else if (info.level == Warning)
     {
-        return wxColour("#FF6F00");
+        return wxColour("#C98A00");
     }
 
     return *wxBLACK; // Default colour for normal messages
@@ -548,7 +548,7 @@ static Label* s_create_btn_label(PrinterMsgPanel* panel, const wxString& btn_nam
     font.SetUnderlined(true);
     btn->SetFont(font);
     btn->SetBackgroundColour(*wxWHITE);
-    btn->SetForegroundColour(wxColour("#00AE42"));
+    btn->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
 
     btn->Bind(wxEVT_ENTER_WINDOW, [panel](auto &e) { panel->SetCursor(wxCURSOR_HAND); });
     btn->Bind(wxEVT_LEAVE_WINDOW, [panel](auto &e) { panel->SetCursor(wxCURSOR_ARROW); });

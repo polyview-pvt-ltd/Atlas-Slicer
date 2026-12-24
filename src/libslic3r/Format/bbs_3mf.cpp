@@ -7722,7 +7722,9 @@ void PlateData::parse_filament_info(GCodeProcessorResult *result)
                 date = date.substr(0, 10);
                 metadata_item_map[BBL_CREATION_DATE_TAG] = date;
                 metadata_item_map[BBL_MODIFICATION_TAG]  = date;
-                metadata_item_map[BBL_APPLICATION_TAG]   = (boost::format("%1%-%2%") % SLIC3R_APP_KEY % SLIC3R_VERSION).str();
+                // ATLAS: the official Studio reads the settings only from files with its own name here. Ours is in the next line.
+                metadata_item_map[BBL_APPLICATION_TAG]   = std::string("BambuStudio-") + SLIC3R_VERSION;
+                metadata_item_map["AtlasSlicer"]         = SLIC3R_VERSION;
             }
             metadata_item_map[BBS_3MF_VERSION] = std::to_string(VERSION_BBS_3MF);
 

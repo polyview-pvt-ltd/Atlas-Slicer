@@ -25,7 +25,7 @@ namespace GUI {
 
 namespace {
 
-const wxColour COLOR_BRAND("#00AE42");
+const wxColour COLOR_BRAND("#FF5B21");
 const wxColour COLOR_BG_CARD("#F8F8F8");
 const wxColour COLOR_BORDER("#EEEEEE");
 const wxColour COLOR_TEXT_DARK("#262E30");
@@ -208,7 +208,7 @@ wxWindow* MixingKitsHelpDialog::create_capacity_warning(wxWindow* parent)
     auto* sizer = new wxBoxSizer(wxVERTICAL);
 
     const bool can_delete = m_plan.can_add;
-    const wxColour warning_color = can_delete ? wxColour("#FF6F00") : wxColour("#E84C4C");
+    const wxColour warning_color = can_delete ? wxColour("#C98A00") : wxColour("#E84C4C");
     auto* warning_row = new wxBoxSizer(wxHORIZONTAL);
     // Reuse the shared warning / error icons so this hint matches the other prompts.
     auto* icon = new wxStaticBitmap(panel, wxID_ANY,
@@ -344,12 +344,12 @@ void MixingKitsHelpDialog::build_ui()
 
     StateColor btn_bg(
         std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-        std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+        std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+        std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
     StateColor btn_bd(
         std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
     StateColor btn_text(
         std::pair<wxColour, int>(wxColour("#FFFFFE"), StateColor::Disabled),
         std::pair<wxColour, int>(wxColour("#FFFFFE"), StateColor::Normal));

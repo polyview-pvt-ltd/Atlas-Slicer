@@ -2335,13 +2335,13 @@ void GLGizmoMeasure::show_face_face_assembly_common() {
         m_imgui->disabled_begin(!(action.can_set_to_center_coincidence));
         {
             ImGui::PushItemWidth(set_to_center_coincidence_size);
-            ImGui::PushStyleColor(ImGuiCol_Button, m_is_dark_mode ? ImVec4(0 / 255.0, 174 / 255.0, 66 / 255.0, 1.0) : ImVec4(0 / 255.0, 174 / 255.0, 66 / 255.0, 1.0));
+            ImGui::PushStyleColor(ImGuiCol_Button, m_is_dark_mode ? ImVec4(1.0f, 91.f / 255.f, 33.f / 255.f, 1.0) : ImVec4(1.0f, 91.f / 255.f, 33.f / 255.f, 1.0));
             ImGui::PushStyleColor(ImGuiCol_ButtonHovered,
-                                  m_is_dark_mode ? ImVec4(50 / 255.0f, 238 / 255.0f, 61 / 255.0f, 1.00f) : ImVec4(50 / 255.0f, 238 / 255.0f, 61 / 255.0f, 1.00f));
+                                  m_is_dark_mode ? ImVec4(224 / 255.0f, 74 / 255.0f, 18 / 255.0f, 1.00f) : ImVec4(224 / 255.0f, 74 / 255.0f, 18 / 255.0f, 1.00f));
             ImGui::PushStyleColor(ImGuiCol_ButtonActive,
                                   m_is_dark_mode ? ImVec4(206 / 255.0f, 206 / 255.0f, 206 / 255.0f, 1.00f) : ImVec4(206 / 255.0f, 206 / 255.0f, 206 / 255.0f, 1.00f));
             ImGui::PushStyleColor(ImGuiCol_Text,
-                                  m_is_dark_mode ? ImVec4(255 / 255.0f, 255 / 255.0f, 255 / 255.0f, 1.00f) : ImVec4(255 / 255.0f, 255 / 255.0f, 255 / 255.0f, 1.00f));
+                                  m_is_dark_mode ? ImVec4(0.05f, 0.05f, 0.06f, 1.00f) : ImVec4(0.05f, 0.05f, 0.06f, 1.00f));
             if (m_imgui->button(_L("Center coincidence"))) {
                 set_to_center_coincidence(m_same_model_object);
                 update_measurement_result();

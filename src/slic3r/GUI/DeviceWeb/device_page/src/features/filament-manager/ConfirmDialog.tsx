@@ -80,7 +80,7 @@ export function ConfirmDialog({
             className={`inline-flex items-center justify-center h-[30px] px-4 rounded-lg border-none text-xs font-medium cursor-pointer transition-colors duration-150 ${
               danger
                 ? 'bg-[#d9373b] text-white hover:bg-[#bf2f33]'
-                : 'bg-fm-brand text-white hover:bg-fm-brand-hover'
+                : 'bg-fm-brand text-[#0c0d0f] hover:bg-fm-brand-hover'
             }`}
           >
             {confirmText ?? t('OK')}

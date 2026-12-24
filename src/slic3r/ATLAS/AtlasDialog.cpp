@@ -130,9 +130,9 @@ private:
     {
         auto *b = new Button(this, wxEmptyString);
         if (main) {
-            b->SetBackgroundColor(StateColor(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-                std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered), std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal)));
-            b->SetBorderColor(wxColour(0, 174, 66));
+            b->SetBackgroundColor(StateColor(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+                std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered), std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal)));
+            b->SetBorderColor(wxColour(255, 91, 33));
             b->SetTextColor(StateColor::darkModeColorFor("#FFFFFE"));
         }
         b->SetMinSize(wxSize(-1, FromDIP(32)));
@@ -241,7 +241,7 @@ public:
         auto *s = new wxBoxSizer(wxHORIZONTAL);
         m_who  = new Label(this, Label::Body_13, wxEmptyString);
         m_link = new Label(this, Label::Body_13, wxEmptyString);
-        m_link->SetForegroundColour(wxColour(0, 174, 66));
+        m_link->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
         m_link->SetCursor(wxCURSOR_HAND);
         s->Add(m_who, 0, wxALIGN_CENTER_VERTICAL);
         s->Add(m_link, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(10));

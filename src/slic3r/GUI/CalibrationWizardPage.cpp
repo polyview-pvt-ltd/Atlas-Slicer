@@ -157,9 +157,9 @@ CaliPageButton::CaliPageButton(wxWindow* parent, CaliPageActionType type, wxStri
     Button(parent, text)
 {
     StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-        std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+        std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+        std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
 
     StateColor btn_bg_white(std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Disabled),
         std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Pressed),
@@ -167,7 +167,7 @@ CaliPageButton::CaliPageButton(wxWindow* parent, CaliPageActionType type, wxStri
         std::pair<wxColour, int>(wxColour(255, 255, 255), StateColor::Normal));
 
     StateColor btn_bd_green(std::pair<wxColour, int>(wxColour(255, 255, 254), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Enabled));
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Enabled));
 
     StateColor btn_bd_white(std::pair<wxColour, int>(wxColour(255, 255, 254), StateColor::Disabled),
         std::pair<wxColour, int>(wxColour(38, 46, 48), StateColor::Enabled));
@@ -517,7 +517,7 @@ FilamentExtendComboBox::FilamentExtendComboBox(wxWindow* parent, int nozzle_id, 
     m_subams_panel->Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
         wxPaintDC dc(m_subams_panel);
         const wxSize sz = m_subams_panel->GetClientSize();
-        const wxColour border = (m_subams_enabled && m_subams_hover) ? wxColour(0x00, 0xAE, 0x42)
+        const wxColour border = (m_subams_enabled && m_subams_hover) ? wxColour(0xFF, 0x5B, 0x21)
                                                                       : wxColour(0xDB, 0xDB, 0xDB);
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
         dc.SetPen(wxPen(border, 1));

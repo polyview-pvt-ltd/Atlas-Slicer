@@ -25,7 +25,7 @@ TempInput::TempInput()
 {
     hover  = false;
     radius = 0;
-    border_color = StateColor(std::make_pair(*wxWHITE, (int) StateColor::Disabled), std::make_pair(0x00AE42, (int) StateColor::Focused), std::make_pair(0x00AE42, (int) StateColor::Hovered),
+    border_color = StateColor(std::make_pair(*wxWHITE, (int) StateColor::Disabled), std::make_pair(0xFF5B21, (int) StateColor::Focused), std::make_pair(0xFF5B21, (int) StateColor::Hovered),
                  std::make_pair(*wxWHITE, (int) StateColor::Normal));
     background_color = StateColor(std::make_pair(*wxWHITE, (int) StateColor::Disabled), std::make_pair(*wxWHITE, (int) StateColor::Normal));
     SetFont(Label::Body_12);
@@ -256,7 +256,7 @@ void TempInput::Warning(bool warn, WarningType type)
                                             wxDefaultPosition, wxDefaultSize,
                                             wxALIGN_CENTER_HORIZONTAL);
             warning_text->SetFont(::Label::Body_12);
-            warning_text->SetForegroundColour(wxColour(255, 111, 0));
+            warning_text->SetForegroundColour(wxColour(201, 138, 0));
             warning_text->Wrap(-1);
             sizer_text->Add(warning_text, 1, wxEXPAND | wxTOP | wxBOTTOM, 2);
 
@@ -429,10 +429,10 @@ void TempInput::render(wxDC &dc)
     bool   align_right = GetWindowStyle() & wxRIGHT;
 
     if (warning_mode) {
-        border_color = wxColour(255, 111, 0);
+        border_color = wxColour(201, 138, 0);
     } else {
-        border_color = StateColor(std::make_pair(*wxWHITE, (int) StateColor::Disabled), std::make_pair(0x00AE42, (int) StateColor::Focused),
-                                  std::make_pair(0x00AE42, (int) StateColor::Hovered), std::make_pair(*wxWHITE, (int) StateColor::Normal));
+        border_color = StateColor(std::make_pair(*wxWHITE, (int) StateColor::Disabled), std::make_pair(0xFF5B21, (int) StateColor::Focused),
+                                  std::make_pair(0xFF5B21, (int) StateColor::Hovered), std::make_pair(*wxWHITE, (int) StateColor::Normal));
     }
 
     dc.SetBrush(*wxTRANSPARENT_BRUSH);

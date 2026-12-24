@@ -373,7 +373,7 @@ void SkipPartCanvas::Render()
     };
     // draw unchecked shapes
     // stencil1 => unchecked
-    draw_shape(uncheckd_stencil, psUnCheck, ColorRGB{0, 174 / 255.f, 66 / 255.f});
+    draw_shape(uncheckd_stencil, psUnCheck, ColorRGB{1.0f, 91.f / 255.f, 33.f / 255.f});
 
     // draw checked shapes
     // stencil2 => checked

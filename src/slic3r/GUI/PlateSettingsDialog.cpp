@@ -474,8 +474,8 @@ PlateSettingsDialog::PlateSettingsDialog(wxWindow* parent, const wxString& title
 
 
     auto sizer_button = new wxBoxSizer(wxHORIZONTAL);
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed), std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed), std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+        std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
 
     StateColor btn_bg_white(std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Pressed), std::pair<wxColour, int>(wxColour(238, 238, 238), StateColor::Hovered),
         std::pair<wxColour, int>(*wxWHITE, StateColor::Normal));
@@ -525,7 +525,7 @@ PlateSettingsDialog::PlateSettingsDialog(wxWindow* parent, const wxString& title
                                                  wxDefaultPosition, wxSize(FromDIP(16), FromDIP(16)));
             auto *warn_text = new wxStaticText(this, wxID_ANY,
                 _L("The filament list contains mixed filaments. Custom filament sequence will not take effect."));
-            warn_text->SetForegroundColour(wxColour(255, 111, 0));
+            warn_text->SetForegroundColour(wxColour(201, 138, 0));
             warn_text->SetFont(Label::Body_12);
             warn_text->Wrap(FromDIP(300));
 
@@ -721,8 +721,8 @@ PlateNameEditDialog::PlateNameEditDialog(wxWindow *parent, wxWindowID id, const 
     m_sizer_main->Add(top_sizer, 0, wxEXPAND | wxALL, FromDIP(30));
 
     auto       sizer_button = new wxBoxSizer(wxHORIZONTAL);
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed), std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-                            std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed), std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+                            std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
 
     StateColor btn_bg_white(std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Pressed), std::pair<wxColour, int>(wxColour(238, 238, 238), StateColor::Hovered),
                             std::pair<wxColour, int>(*wxWHITE, StateColor::Normal));

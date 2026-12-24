@@ -554,7 +554,7 @@ public:
     {
         SetBackgroundColour(parent->GetBackgroundColour());
         m_label = new Label(this, Label::Body_13, text);
-        m_label->SetForegroundColour(ThemeColor::BrandGreen);
+        m_label->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
         m_chevron = new wxStaticBitmap(this, wxID_ANY, m_collapsed_icon.bmp());
 
         auto *sizer = new wxBoxSizer(wxHORIZONTAL);

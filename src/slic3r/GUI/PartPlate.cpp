@@ -95,7 +95,7 @@ std::array<Slic3r::Polygon, 2> make_heat_soak_polygons(const Slic3r::Pointfs &he
 } // namespace
 
 
-std::array<unsigned char, 4>  PlateTextureForeground = {0x0, 0xae, 0x42, 0xff};
+std::array<unsigned char, 4>  PlateTextureForeground = {0xff, 0x5b, 0x21, 0xff}; // ATLAS
 
 namespace Slic3r {
 

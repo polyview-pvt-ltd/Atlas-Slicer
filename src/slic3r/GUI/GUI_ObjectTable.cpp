@@ -2974,7 +2974,7 @@ void ObjectTablePanel::load_data()
     m_object_grid->SetCellSize(0, ObjectGridTable::col_brim_type, 1, 2);
     m_object_grid->SetCellSize(0, ObjectGridTable::col_speed_perimeter, 1, 2);
 
-    //m_object_grid->SetSelectionForeground(wxColour(0xDB,0xFD,0xE7));
+    //m_object_grid->SetSelectionForeground(wxColour(0xFF,0xE6,0xDC));
     //m_object_grid->SetSelectionBackground(*wxWHITE);
     m_object_grid->SetDefaultCellBackgroundColour(StateColor::darkModeColorFor(*wxWHITE));
     for (int col = 0; col < cols; col++)

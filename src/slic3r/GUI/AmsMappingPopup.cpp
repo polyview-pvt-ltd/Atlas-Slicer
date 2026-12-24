@@ -465,7 +465,7 @@ void MaterialItem::doRender(wxDC& dc)
 
     if (m_selected)
     {
-        dc.SetPen(wxPen(wxColour(0x00, 0xAE, 0x42), FromDIP(2)));
+        dc.SetPen(wxPen(wxColour(0xFF, 0x5B, 0x21), FromDIP(2)));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
         dc.DrawRoundedRectangle(FromDIP(1), FromDIP(1), size.x - FromDIP(1), size.y - FromDIP(1), 5);
     }
@@ -476,7 +476,7 @@ void MaterialItem::doRender(wxDC& dc)
     }
     else if (m_warning)
     {
-        dc.SetPen(wxPen(wxColour(0xFF, 0x6F, 0x00), FromDIP(1)));
+        dc.SetPen(wxPen(wxColour(0xC9, 0x8A, 0x00), FromDIP(1)));
     }
     else
     {
@@ -2059,7 +2059,7 @@ void AmsReplaceMaterialDialog::create()
 
     identical_filament = new Label(this, _L("Identical filament: same brand, type and color"));
     identical_filament->SetFont(Label::Body_13);
-    identical_filament->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#00AE42")));
+    identical_filament->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
 
     m_scrollview_groups = new wxScrolledWindow(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
     m_scrollview_groups->SetScrollRate(5, 5);
@@ -2088,7 +2088,7 @@ void AmsReplaceMaterialDialog::create()
         std::pair<wxColour, int>(wxColour(38, 46, 48), StateColor::Enabled));
 
 
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed), std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed), std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
     m_button_sizer->Add( 0, 0, 1, wxEXPAND, 0 );
 
     m_main_sizer->Add(0,0,0, wxTOP, FromDIP(12));

@@ -16,10 +16,10 @@ EVT_PAINT(TabButton::paintEvent)
 
 END_EVENT_TABLE()
 
-static wxColour BORDER_HOVER_COL = wxColour(0, 174, 66);
+static wxColour BORDER_HOVER_COL = wxColour(255, 91, 33);
 
 const static wxColour TAB_BUTTON_BG    = wxColour("#FEFFFF");
-const static wxColour TAB_BUTTON_SEL   = wxColour(219, 253, 213, 255);
+const static wxColour TAB_BUTTON_SEL   = wxColour(255, 230, 221, 255);
 
 TabButton::TabButton()
     : paddingSize(43, 16)
@@ -168,7 +168,7 @@ void TabButton::render(wxDC &dc)
         pt.x = paddingSize.x;
         pt.y = rcContent.y + (rcContent.height - textSize.y) / 2;
         dc.SetFont(GetFont());
-        dc.SetTextForeground(text_color.colorForStates(states));
+        dc.SetTextForeground(StateColor::textOn(background_color.colorForStates(states), text_color.colorForStates(states)));
         dc.DrawText(text, pt);
     }
 

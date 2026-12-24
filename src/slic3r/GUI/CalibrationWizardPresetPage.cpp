@@ -686,8 +686,8 @@ void CalibrationPresetPage::create_selection_panel(wxWindow* parent)
     StateColor btn_sync_bg_col(std::pair<wxColour, int>(wxColour("#CECECE"), StateColor::Pressed),
                                std::pair<wxColour, int>(wxColour("#F8F8F8"), StateColor::Hovered),
                                std::pair<wxColour, int>(wxColour("#F8F8F8"), StateColor::Normal));
-    StateColor btn_sync_bd_col(std::pair<wxColour, int>(wxColour("#00AE42"), StateColor::Pressed),
-                               std::pair<wxColour, int>(wxColour("#00AE42"), StateColor::Hovered),
+    StateColor btn_sync_bd_col(std::pair<wxColour, int>(wxColour("#FF5B21"), StateColor::Pressed),
+                               std::pair<wxColour, int>(wxColour("#FF5B21"), StateColor::Hovered),
                                std::pair<wxColour, int>(wxColour("#EEEEEE"), StateColor::Normal));
     m_btn_sync->SetBackgroundColor(btn_sync_bg_col);
     m_btn_sync->SetBorderColor(btn_sync_bd_col);
@@ -1560,7 +1560,7 @@ void CalibrationPresetPage::stripWhiteSpace(std::string& str)
 
 void CalibrationPresetPage::update_priner_status_msg(wxString msg, bool is_warning)
 {
-    auto colour = is_warning ? wxColour(0xFF, 0x6F, 0x00) : wxColour(0x6B, 0x6B, 0x6B);
+    auto colour = is_warning ? wxColour(0xC9, 0x8A, 0x00) : wxColour(0x6B, 0x6B, 0x6B);
     m_statictext_printer_msg->SetForegroundColour(colour);
 
     if (msg.empty()) {
@@ -2003,7 +2003,7 @@ void CalibrationPresetPage::update_sync_button_status()
 {
     auto set_status = [this](bool synced) {
         StateColor synced_colour(std::pair<wxColour, int>(wxColour("#CECECE"), StateColor::Normal));
-        StateColor not_synced_colour(std::pair<wxColour, int>(wxColour("#00AE42"), StateColor::Normal));
+        StateColor not_synced_colour(std::pair<wxColour, int>(wxColour("#FF5B21"), StateColor::Normal));
         if (synced) {
             m_btn_sync->SetBorderColor(synced_colour);
             m_btn_sync->SetIcon("ams_nozzle_sync");

@@ -1089,7 +1089,7 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
    /* m_info_line = new wxStaticText(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(-1, 44), 0);
      m_info_line->SetFont(::Label::Body_13);
      m_info_line->Wrap(-1);
-     m_info_line->SetForegroundColour(wxColour(255, 111, 0));
+     m_info_line->SetForegroundColour(wxColour(201, 138, 0));
      m_sizer_main->Add(m_info_line, 0, wxLEFT | wxRIGHT, 20);*/
 
     wxBoxSizer *m_sizer_button = new wxBoxSizer(wxHORIZONTAL);
@@ -1108,8 +1108,8 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
      // Add Buttons
     wxFont      btn_font = this->GetFont().Scaled(1.4f);
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed), std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-                            std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed), std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+                            std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
 
     auto add_btn = [this, m_sizer_button, btn_font, dependent_presets, btn_bg_green](Button **btn, int &btn_id, Action close_act, const wxString &label,
                                                                               bool focus, bool process_enable = true) {
@@ -1117,7 +1117,7 @@ void UnsavedChangesDialog::build(Preset::Type type, PresetCollection *dependent_
 
         if (focus) {
             (*btn)->SetBackgroundColor(btn_bg_green);
-            (*btn)->SetBorderColor(wxColour(0, 174, 66));
+            (*btn)->SetBorderColor(wxColour(255, 91, 33));
             (*btn)->SetTextColor(wxColour("#FFFFFE"));
         } else {
             (*btn)->SetTextColor(wxColour(107, 107, 107));

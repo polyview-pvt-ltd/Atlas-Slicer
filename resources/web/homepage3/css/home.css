@@ -211,7 +211,7 @@ body
 
 .PH_Status_Printing
 {
-	color: #FF6F00;
+	color: #C98A00;
 }
 
 .PH_Status_Fail
@@ -221,7 +221,7 @@ body
 
 .PH_Status_Success
 {
-	color: #00AE42;
+	color: #B93A09;
 }
 
 .PH_Gcode_Icon

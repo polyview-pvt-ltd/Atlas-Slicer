@@ -28,9 +28,9 @@ html,body
 	padding: 1.5mm 6mm;
 	font-size: 14px;
 	text-align: center;
-	background-color: #00AE42;
+	background-color: #FF5B21;
 	border-radius: 6px;
-	color: #fff;
+	color:#0C0D0F;
 	cursor: pointer;
 	display: inline-block;	
 	border: 1px solid #009A3A;
@@ -93,7 +93,7 @@ html,body
 	float: left;
 	height:20px;
 	width: 0%;
-	background-color:#00AE42;
+	background-color:#FF5B21;
 	border-radius: 20px;		
 }
 

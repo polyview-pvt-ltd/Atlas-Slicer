@@ -59,8 +59,8 @@ constexpr double kArrowWidth  = 8.0;
 constexpr double kArrowHeight = 8.0;
 constexpr double kArrowPitch  = 12.5;
 
-// Green '#00AE42' is the Bambu accent that the design uses for active hotend.
-const wxColour kCircleGreen{ 0x00, 0xAE, 0x42 };
+// Green '#FF5B21' is the Bambu accent that the design uses for active hotend.
+const wxColour kCircleGreen{ 0xFF, 0x5B, 0x21 };
 const wxColour kCircleDisabled{ 0xC2, 0xC2, 0xC2 };
 
 bool is_rack_mode(const std::shared_ptr<DevNozzleRack>& rack)

@@ -262,8 +262,8 @@ SideTools::SideTools(wxWindow *parent, wxWindowID id, const wxPoint &pos, const 
     m_side_tools = new SideToolsPanel(this, wxID_ANY);
 
     m_connection_info = new Button(this, wxEmptyString);
-    m_connection_info->SetBackgroundColor(wxColour(255, 111, 0));
-    m_connection_info->SetBorderColor(wxColour(255, 111, 0));
+    m_connection_info->SetBackgroundColor(wxColour(201, 138, 0));
+    m_connection_info->SetBorderColor(wxColour(201, 138, 0));
     m_connection_info->SetTextColor(*wxWHITE);
     m_connection_info->SetFont(::Label::Body_13);
     m_connection_info->SetCornerRadius(0);
@@ -282,7 +282,7 @@ SideTools::SideTools(wxWindow *parent, wxWindowID id, const wxPoint &pos, const 
 
 
     m_hyperlink = new wxHyperlinkCtrl(m_connection_info, wxID_ANY, _L("Failed to connect to the server"), hyperlink_url, wxDefaultPosition, wxDefaultSize, wxHL_DEFAULT_STYLE);
-    m_hyperlink->SetBackgroundColour(wxColour(255, 111, 0));
+    m_hyperlink->SetBackgroundColour(wxColour(201, 138, 0));
 
     m_more_err_open = ScalableBitmap(this, "monitir_err_open", 16);
     m_more_err_close = ScalableBitmap(this, "monitir_err_close", 16);
@@ -522,8 +522,8 @@ void SideTools::show_status(int status)
 
         m_hyperlink->Show();
         m_connection_info->SetLabel(wxEmptyString);
-        m_connection_info->SetBackgroundColor(0xFF6F00);
-        m_connection_info->SetBorderColor(0xFF6F00);
+        m_connection_info->SetBackgroundColor(0xC98A00);
+        m_connection_info->SetBorderColor(0xC98A00);
         m_connection_info->Show();
         m_more_button->Show();
 
@@ -536,8 +536,8 @@ void SideTools::show_status(int status)
     else if ((status & (int)MonitorStatus::MONITOR_CONNECTING) != 0) {
         m_hyperlink->Hide();
         m_connection_info->SetLabel(_L("Connecting..."));
-        m_connection_info->SetBackgroundColor(0x00AE42);
-        m_connection_info->SetBorderColor(0x00AE42);
+        m_connection_info->SetBackgroundColor(0xFF5B21);
+        m_connection_info->SetBorderColor(0xFF5B21);
         m_connection_info->Show();
         m_more_button->Hide();
         m_side_error_panel->Hide();

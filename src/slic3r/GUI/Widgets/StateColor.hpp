@@ -13,13 +13,17 @@
 namespace ThemeColor {
 
 // Brand
-inline const wxColour BrandGreen{"#00AE42"};        // primary accent — buttons, selected borders, focus rings
-inline const wxColour BrandGreenHovered{"#3DCB73"}; // BrandGreen button hover state (== rgb 61,203,115)
-inline const wxColour BrandGreenPressed{"#1B8844"}; // BrandGreen button pressed state (== rgb 27,136,68)
-inline const wxColour LightGreen{"#EDFAF2"};        // Light green success/tint background
+// ATLAS: the Polyview design system. The names are still Bambu's, the colours are the signal orange and its darker step.
+inline const wxColour BrandGreen{"#FF5B21"};        // primary accent — buttons, selected borders, focus rings
+inline const wxColour BrandGreenHovered{"#E04A12"}; // hover
+inline const wxColour BrandGreenPressed{"#E04A11"}; // pressed
+inline const wxColour BrandText{"#B93A09"};         // small text and links in the accent colour: 5.7:1 on white
+inline const wxColour OnBrand{"#0C0D0F"};           // text on the accent: white would only be 3.1:1
+inline const wxColour Success{"#1E7D4B"};           // done, online
+inline const wxColour LightGreen{"#FFF1EB"};        // light accent tint
 
 // Feedback / status — pre-declared because their meaning is obvious.
-inline const wxColour Warning{"#FF6F00"}; // attention / needs-action — orange. 14+ raw-hex consumers.
+inline const wxColour Warning{"#C98A00"}; // attention / needs-action: amber, so that it is not taken for the accent
 inline const wxColour Danger{"#D01B1B"};  // error / destructive — red
 
 // Hyperlink / clickable text — blue.
@@ -80,6 +84,7 @@ public:
 
     static std::map<wxColour, wxColour> const & GetDarkMap();
     static wxColour darkModeColorFor(wxColour const &color);
+    static wxColour textOn(wxColour const &background, wxColour const &text); // ATLAS: light text becomes ink on the accent
     static wxColour lightModeColorFor(wxColour const &color);
 
     // Button style

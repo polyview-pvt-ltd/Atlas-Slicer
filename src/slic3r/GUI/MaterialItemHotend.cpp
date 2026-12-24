@@ -196,11 +196,11 @@ void MaterialItemHotend::doRender(wxDC& dc)
     dc.DrawRoundedRectangle(0, 0, size.x, size.y, 5);
 
     if (m_selected) {
-        dc.SetPen(wxPen(wxColour(0x00,0xAE,0x42), FromDIP(2)));
+        dc.SetPen(wxPen(wxColour(0xFF,0x5B,0x21), FromDIP(2)));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
         dc.DrawRoundedRectangle(FromDIP(1), FromDIP(1), size.x - FromDIP(1), size.y - FromDIP(1), 5);
     } else if (m_warning) {
-        dc.SetPen(wxPen(wxColour(0xFF,0x6F,0x00), FromDIP(2)));
+        dc.SetPen(wxPen(wxColour(0xC9,0x8A,0x00), FromDIP(2)));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
         dc.DrawRoundedRectangle(FromDIP(1), FromDIP(1), size.x - FromDIP(1), size.y - FromDIP(1), 5);
     }

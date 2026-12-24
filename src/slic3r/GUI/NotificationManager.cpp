@@ -184,14 +184,14 @@ NotificationManager::PopNotification::PopNotification(const NotificationData &n,
         m_second_hypertext = n.second_hypertext;
     }
     m_ErrorColor  = ImVec4(208 / 255.f, 27 / 255.f, 27 / 255.f, 1);
-    m_WarnColor   = ImVec4(255 / 255.f, 111 / 255.f, 0 / 255.f, 1);
-    m_NormalColor = ImVec4(0 / 255.f, 174 / 255.f, 66 / 255.f, 1);
+    m_WarnColor   = ImVec4(201 / 255.f, 138 / 255.f, 0 / 255.f, 1);
+    m_NormalColor = ImVec4(30 / 255.f, 125 / 255.f, 75 / 255.f, 1); // ATLAS: all is well: stays green
 
 	m_CurrentColor = m_NormalColor;   //Default
 
 	m_WindowBkgColor = ImVec4(1, 1, 1, 1);
     m_TextColor      = ImVec4(50 / 255.f, 58 / 255.f, 61 / 255.f, 1.0f);
-    m_HyperTextColor = m_NormalColor;
+    m_HyperTextColor = m_is_dark ? ImVec4(1.f, 91 / 255.f, 33 / 255.f, 1.f) : ImVec4(185 / 255.f, 58 / 255.f, 9 / 255.f, 1.f);
 }
 
 // We cannot call plater()->get_current_canvas3D() from constructor, so we do it here
@@ -259,7 +259,7 @@ void NotificationManager::PopNotification::use_bbl_theme()
 
 	m_WindowBkgColor = m_is_dark ? ImVec4(45 / 255.f, 45 / 255.f, 49 / 255.f, 1.f) : ImVec4(1, 1, 1, use_card_layout() ? CARD_BG_ALPHA : 1.f);
 	m_TextColor = m_is_dark ? ImVec4(224 / 255.f, 224 / 255.f, 224 / 255.f, 1.f) : ImVec4(50 / 255.f, 58 / 255.f, 61 / 255.f, 1.0f);
-	m_HyperTextColor = m_NormalColor;
+	m_HyperTextColor = m_is_dark ? ImVec4(1.f, 91 / 255.f, 33 / 255.f, 1.f) : ImVec4(185 / 255.f, 58 / 255.f, 9 / 255.f, 1.f);
 	push_style_color(ImGuiCol_Border, m_CurrentColor, true, m_current_fade_opacity);
     push_style_color(ImGuiCol_WindowBg, m_WindowBkgColor, true, m_current_fade_opacity);
     push_style_color(ImGuiCol_Text, m_TextColor, true, m_current_fade_opacity);

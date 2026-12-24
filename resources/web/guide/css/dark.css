@@ -20,7 +20,7 @@ body
 
 #Title div
 {
-	color: #21A452;
+	color: #FF5B21;
 }
 
 /*-----Button-----*/
@@ -63,8 +63,8 @@ body
 
 .RegionSelected:hover
 {
-	background-color:#00AE42;
-	color: #fff;	
+	background-color:#FF5B21;
+	color:#0C0D0F;	
 }
 
 /*----Menu----*/

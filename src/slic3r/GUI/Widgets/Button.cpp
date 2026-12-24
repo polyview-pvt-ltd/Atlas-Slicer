@@ -29,7 +29,7 @@ Button::Button()
     background_color = StateColor(
         std::make_pair(0xF0F0F1, (int) StateColor::Disabled),
         std::make_pair(0x37EE7C, (int) StateColor::Hovered | StateColor::Checked),
-        std::make_pair(0x00AE42, (int) StateColor::Checked),
+        std::make_pair(0xFF5B21, (int) StateColor::Checked),
         std::make_pair(*wxLIGHT_GREY, (int) StateColor::Hovered),
         std::make_pair(*wxWHITE, (int) StateColor::Normal));
     text_color       = StateColor(
@@ -283,7 +283,7 @@ void Button::render(wxDC& dc)
                 text = wxControl::Ellipsize(text, dc, wxELLIPSIZE_END, size.x - pt.x);
             pt.y += (rcContent.height - textSize.y) / 2;
         }
-        dc.SetTextForeground(text_color.colorForStates(states));
+        dc.SetTextForeground(StateColor::textOn(background_color.colorForStates(states), text_color.colorForStates(states)));
         dc.DrawText(text, pt);
     }
 }

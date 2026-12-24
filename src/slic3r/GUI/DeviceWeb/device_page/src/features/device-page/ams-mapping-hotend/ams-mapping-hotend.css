@@ -12,12 +12,12 @@
   --slot-gap: 16px;
   --color-card-bg: #f8f8f8;
   --color-card-border: #e0e0e0;
-  --color-card-border-active: #00ae42;
+  --color-card-border-active: #FF5B21;
   --color-card-border-unmatch: #ea1f30;
   --color-disabled-overlay: rgba(255, 255, 255, 0.7);
   --color-text-primary: #262e30;
   --color-text-secondary: #acacac;
-  --color-brand: #00ae42;
+  --color-brand: #FF5B21;
   --color-pill-bg: #eeeeee;
   /* Spool ring structural (non-filament) colors; themed via the dark override
      below. The filament color content itself is never themed. */
@@ -39,7 +39,7 @@
   --color-warning-border: #ffd591;
   --color-warning-text: #ea6e00;
   --color-tip-text: #ea6e00;
-  --color-wiki-text: #ff6f00;
+  --color-wiki-text: #C98A00;
   --color-tips-bg: #fff7e6;
   --color-count-text: #a3a3a3;
 
@@ -758,7 +758,7 @@
   font-weight: 600;
 }
 
-/* Link portion follows the design: 14px / weight 400 / #FF6F00 / underline. */
+/* Link portion follows the design: 14px / weight 400 / #C98A00 / underline. */
 .ams-map-hotend__wiki-tip__link {
   color: var(--color-wiki-text);
   font-weight: 400;

@@ -26,7 +26,7 @@ th.sort-desc .fm-sort-icon::after { content: "\2193"; opacity: 1; }
   width: 2px;
   height: 16px;
   border-radius: 10px;
-  background: #50e81d;
+  background: #ff5b21;
   flex-shrink: 0;
 }
 

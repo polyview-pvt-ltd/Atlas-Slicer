@@ -7,11 +7,13 @@ static bool operator<(wxColour const &l, wxColour const &r) { return l.GetRGBA()
 
 // Light → dark color mapping
 static std::map<wxColour, wxColour> gDarkColors{
-    {ThemeColor::BrandGreen,  "#21A452"},/*green*/
-    {ThemeColor::BrandGreenPressed, "#1C8A46"},
-    {ThemeColor::BrandGreenHovered, "#37B865"},
+    {ThemeColor::BrandGreen,  "#FF5B20"}, // every dark colour is there once: the way back to light needs it
+    {ThemeColor::BrandGreenPressed, "#E04A10"},
+    {ThemeColor::BrandGreenHovered, "#E04A13"},
+    {ThemeColor::BrandText,   "#FF5B1F"},
+    {ThemeColor::Success,     "#5FD08F"},
     // {"#1F8EEA", "#2778D2"},/*blue*/ -- dead, only used by disabled Notebook.cpp:80 OnPaint
-    {ThemeColor::Warning,     "#D15B00"},
+    {ThemeColor::Warning,     "#D99A1C"},
     {ThemeColor::Danger,      "#BB2A3A"},/*red*/
     {ThemeColor::Link,        "#479EF5"},/*blue*/
     {ThemeColor::TextPrimary, "#EFEFF0"},/*black*/
@@ -29,12 +31,12 @@ static std::map<wxColour, wxColour> gDarkColors{
     {ThemeColor::Grey250,     "#36363B"},
     {"#3B4446", "#2D2D30"},
     {ThemeColor::Grey400,     "#54545B"},
-    {"#DBFDD5", "#3B3B40"},
+    {"#FFE6DD", "#3B3B40"},
     {"#000000", "#FFFFFE"},
     {"#F4F4F4", "#36363D"},
     {"#F7F7F7", "#333337"},
     {"#DBDBDB", "#4A4A51"},
-    {ThemeColor::LightGreen,  "#283232"},
+    {ThemeColor::LightGreen,  "#35281F"},
     {"#323A3C", "#E5E5E6"},
     {"#6B6B6A", "#B3B3B5"},
     {"#303A3C", "#E5E5E5"},
@@ -43,12 +45,12 @@ static std::map<wxColour, wxColour> gDarkColors{
     {"#363636", "#B2B3B5"},
     {"#F0F0F1", "#404040"},
     {ThemeColor::Grey500,     "#53545A"},
-    {"#D7E8DE", "#1F2B27"},
+    {"#F3E4DC", "#2D221D"},
     {"#2B3436", "#808080"},
     {"#ABABAB", "#ABABAB"},
     {"#D9D9D9", "#2D2D32"},
-    {"#EBF9F0", "#293F34"},
-    {"#DBFDE7", "#1F3529"},
+    {"#FFF0EA", "#43291D"},
+    {"#FFE6DC", "#3D2419"},
     {"#ADADAD", "#D2D2D2"}
     //{"#F0F0F0", "#4C4C54"},
 };
@@ -85,6 +87,12 @@ wxColour StateColor::lightModeColorFor(wxColour const &color)
 }
 
 wxColour StateColor::darkModeColorFor(wxColour const &color) { return darkModeColorFor2(color); }
+
+wxColour StateColor::textOn(wxColour const &background, wxColour const &text)
+{
+    const bool accent = background.Alpha() == 255 && background.Red() >= 224 && background.Green() >= 74 && background.Green() <= 91 && background.Blue() >= 16 && background.Blue() <= 33;
+    return accent && text.Red() > 200 && text.Green() > 200 && text.Blue() > 200 ? ThemeColor::OnBrand : text;
+}
 
 StateColor::StateColor(wxColour const &color) { append(color, 0); }
 

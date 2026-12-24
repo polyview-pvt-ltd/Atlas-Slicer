@@ -503,12 +503,12 @@ void AmsMapingPopup::update_ams_tips(MachineObject* obj)
         m_ams_tips_msg_panel->Clear();
         if (nozzle_nums == 2 && m_show_type != ShowType::LEFT_AND_RIGHT) {
             m_ams_tips_msg_panel->AddMessage(_L("To learn about the filaments matching rules."),
-                                             "#FF6F00", "https://e.bambulab.com/t?c=v4Q4e7Rm2dR0dWkw");
+                                             "#C98A00", "https://e.bambulab.com/t?c=v4Q4e7Rm2dR0dWkw");
         }
 
         if (obj && obj->GetFilaSwitch()->IsInstalled()) {
             const auto& msg = _L("External spools is not supported since Filament Track Switch has been installed. If you want to use external spool, please uninstall it.");
-            m_ams_tips_msg_panel->AddMessage(msg, "#FF6F00", "");
+            m_ams_tips_msg_panel->AddMessage(msg, "#C98A00", "");
         }
 
         m_ams_tips_msg_panel->Layout();

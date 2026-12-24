@@ -45,9 +45,9 @@ MinorsLogoutDialog::MinorsLogoutDialog(wxWindow* parent, wxString signin_url)
     auto body = new RichTextLabel(this, std::move(segs), body_width);
     sizer_main->Add(body, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(20));
 
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-                            std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
-                            std::pair<wxColour, int>(wxColour(0, 174, 66), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+                            std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
+                            std::pair<wxColour, int>(wxColour(255, 91, 33), StateColor::Normal));
 
     m_button_got_it = new Button(this, _L("Got it"));
     m_button_got_it->SetBackgroundColor(btn_bg_green);

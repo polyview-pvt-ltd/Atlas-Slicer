@@ -250,7 +250,7 @@ StateColor sc(const wxColour& c) { return StateColor(std::make_pair(c, (int)Stat
 inline wxColour dlg_bg()           { return StateColor::darkModeColorFor(*wxWHITE); }
 inline wxColour dlg_separator()    { return wxGetApp().dark_mode() ? wxColour(0x50,0x52,0x54) : wxColour(230,230,230); }
 inline wxColour dlg_divider()      { return wxGetApp().dark_mode() ? wxColour(0x50,0x52,0x54) : wxColour(220,220,220); }
-inline wxColour dlg_chip_sel_bg()  { return wxGetApp().dark_mode() ? wxColour(0x1F,0x35,0x29) : wxColour(0xDB,0xFD,0xE7); }
+inline wxColour dlg_chip_sel_bg()  { return wxGetApp().dark_mode() ? wxColour(0x3D,0x24,0x19) : wxColour(0xFF,0xE6,0xDC); }
 inline wxColour dlg_chip_border()  { return wxGetApp().dark_mode() ? wxColour(0x50,0x52,0x54) : wxColour(220,220,220); }
 inline wxColour dlg_row_hl()       { return wxGetApp().dark_mode() ? wxColour(0x24,0x5C,0x3A) : wxColour(238,248,242); }
 inline wxColour dlg_brand_sel_bg() { return wxGetApp().dark_mode() ? wxColour(0x4A,0x4C,0x4E) : wxColour(240,240,240); }
@@ -321,7 +321,7 @@ void FilamentSelectDialog::create()
     m_btn_bg_green = StateColor(
         std::pair<wxColour, int>(wxColour(27,  136, 68),  StateColor::Pressed),
         std::pair<wxColour, int>(wxColour(61,  203, 115), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(0,   174, 66),  StateColor::Normal));
+        std::pair<wxColour, int>(ThemeColor::BrandGreen,  StateColor::Normal));
 
     m_btn_bg_gray = StateColor(
         std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Pressed),
@@ -379,7 +379,7 @@ void FilamentSelectDialog::create()
 
     auto* ok = new Button(this, _L("Confirm"));
     ok->SetBackgroundColor(m_btn_bg_green);
-    ok->SetBorderColor(sc(wxColour(0, 174, 66)));
+    ok->SetBorderColor(sc(wxColour(255, 91, 33)));
     ok->SetTextColor(sc(wxColour("#FFFFFE")));
     ok->SetMinSize(AMS_MATERIALS_SETTING_BUTTON_SIZE);
     ok->SetCornerRadius(FromDIP(12));
@@ -408,7 +408,7 @@ void FilamentSelectDialog::set_tab(int n)
 {
     if (m_book) m_book->SetSelection(n);
 
-    const wxColour green(0, 174, 66);
+    const wxColour green(255, 91, 33);
     const wxColour active_text   = AMS_MATERIALS_SETTING_GREY900;
     const wxColour inactive_text = AMS_MATERIALS_SETTING_GREY700;
 
@@ -873,9 +873,9 @@ void FilamentSelectDialog::fill_brand_chips(const std::vector<wxString>& brands)
     auto chips = std::make_shared<std::vector<Button*>>();
 
     auto apply_style = [](Button* b, bool sel) {
-        const wxColour green(0, 174, 66);
+        const wxColour green(255, 91, 33);
         if (sel) {
-            b->SetBackgroundColor(sc(dlg_chip_sel_bg()));            // #DBFDE7 / dark #1F3529
+            b->SetBackgroundColor(sc(dlg_chip_sel_bg()));            // #FFE6DC / dark #3D2419
             b->SetTextColor(sc(green));
             b->SetBorderColor(sc(green));
         } else {
@@ -994,7 +994,7 @@ wxWindow* FilamentSelectDialog::make_spool_row(wxWindow* parent, const FilamentS
         const wxString location = in_use_location(sp, m_multi_ext_devs.count(sp.dev_id) > 0);
         if (!location.empty()) badge->SetToolTip(location);
     } else if (is_recent && !dimmed) {
-        make_badge(_L("Recently used"), wxColour(0, 174, 66), dlg_badge_bg());
+        make_badge(_L("Recently used"), wxColour(255, 91, 33), dlg_badge_bg());
     } else {
         auto* placeholder = new wxPanel(row, wxID_ANY, wxDefaultPosition, wxSize(badge_col_w, -1));
         placeholder->SetBackgroundColour(dlg_bg());

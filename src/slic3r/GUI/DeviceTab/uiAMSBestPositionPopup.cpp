@@ -447,8 +447,8 @@ void UiAMSSlot::DrawLine(wxPaintDC& dc, const wxSize& cli)
 
     if (m_status == DataStatusType::ADJUST)
     {
-        dc.SetBrush(wxColour("#ff6f00"));
-        dc.SetPen(wxPen(wxColour("#ff6f00")));
+        dc.SetBrush(wxColour("#C98A00"));
+        dc.SetPen(wxPen(wxColour("#C98A00")));
         //top
         int topGap = static_cast<int>(FromDIP(8) * m_scaleFactor);
         int bottomGap = static_cast<int>(FromDIP(4) * m_scaleFactor);
@@ -600,7 +600,7 @@ ReselectMachineDialog::ReselectMachineDialog(wxWindow* parent)
     suggestText = new Label(textPanel, wxEmptyString);
 
     linkwiki = new Label(textPanel, _L("How to save time?→"));
-    linkwiki->SetForegroundColour(wxColour("#00AE42"));
+    linkwiki->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
     linkwiki->SetBackgroundColour(wxColour("#FFFFFF"));
     linkwiki->SetFont(Label::Body_14);
     linkwiki->Bind(wxEVT_ENTER_WINDOW, [this](auto& e) { SetCursor(wxCURSOR_HAND); });
@@ -673,7 +673,7 @@ ReselectMachineDialog::ReselectMachineDialog(wxWindow* parent)
     m_buttonClose = new Button(this, _L("Close"));
     m_buttonClose->SetMinSize(wxSize(FromDIP(80), FromDIP(32)));
     m_buttonClose->SetMaxSize(wxSize(FromDIP(80), FromDIP(32)));
-    m_buttonClose->SetBackgroundColor(wxColour("#00AE42"));
+    m_buttonClose->SetBackgroundColor(wxColour("#FF5B21"));
     m_buttonClose->Bind(wxEVT_BUTTON, [this](wxCommandEvent &e){
         this->Close();
     });

@@ -518,7 +518,7 @@ wxSizer *build_mix_temp_tip(wxWindow *parent, const wxColour &bg)
 
     auto *link = new LinkLabel(parent, _L("Wiki for details") + wxT("\u2192"), "https://e.bambulab.com/t?c=obIOA5Zy4e5K3YBL");
     link->getLabel()->SetFont(::Label::Body_13);
-    link->SeLinkLabelFColour(StateColor::darkModeColorFor(ThemeColor::BrandGreen));
+    link->SeLinkLabelFColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
     link->SeLinkLabelBColour(bg);
 
     auto *h = new wxBoxSizer(wxHORIZONTAL);
@@ -1121,7 +1121,7 @@ wxSizer *SyncAmsDialog::build_advanced()
     m_advanced_icon = new wxStaticBitmap(m_mapping_panel, wxID_ANY, create_scaled_bitmap("advanced_option3", m_mapping_panel, 16));
     auto *expander  = new ::Label(m_mapping_panel, _L("Advanced settings"));
     expander->SetFont(::Label::Body_13);
-    expander->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandGreen));
+    expander->SetForegroundColour(StateColor::darkModeColorFor(ThemeColor::BrandText));
     auto *row = new wxBoxSizer(wxHORIZONTAL);
     row->Add(expander, 0, wxALIGN_CENTER_VERTICAL);
     row->Add(m_advanced_icon, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(2));

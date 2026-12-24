@@ -61,7 +61,7 @@ test.describe('device filament load page', () => {
     expect(dot1.height).toBe(18);
     expect(Math.abs(dot1.x + dot1.width / 2 - 29)).toBeLessThanOrEqual(1);
     expect(Math.abs(dot1.y + dot1.height / 2 - 100)).toBeLessThanOrEqual(1);
-    await expect(steps.nth(1).locator('.fl-step-dot')).toHaveCSS('background-color', 'rgb(0, 174, 66)');
+    await expect(steps.nth(1).locator('.fl-step-dot')).toHaveCSS('background-color', 'rgb(255, 91, 33)');
 
     const dot2 = await relativeTo(page, steps.nth(2).locator('.fl-step-dot'));
     expect(Math.abs(dot2.y - dot1.y - 27)).toBeLessThanOrEqual(0.5);

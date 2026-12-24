@@ -2035,13 +2035,13 @@ export function AddEditDialog({
             <div
               data-testid="dialog-tab-manual"
               data-active={mode === 'manual' ? 'true' : 'false'}
-              className={`flex-1 flex items-center justify-center py-[4px] px-[16px] cursor-pointer rounded-[8px] border transition-all duration-150 ${mode === 'manual' ? 'border-fm-brand text-[#50e81d]' : 'border-fm-border-focus text-fm-text-primary hover:bg-fm-hover'}`}
+              className={`flex-1 flex items-center justify-center py-[4px] px-[16px] cursor-pointer rounded-[8px] border transition-all duration-150 ${mode === 'manual' ? 'border-fm-brand text-[#ff5b21]' : 'border-fm-border-focus text-fm-text-primary hover:bg-fm-hover'}`}
               onClick={() => setMode('manual')}
             ><span className="py-[5px] text-[14px] leading-[22px]">{t('Manual Add')}</span></div>
             <div
               data-testid="dialog-tab-ams"
               data-active={mode === 'ams' ? 'true' : 'false'}
-              className={`flex-1 flex items-center justify-center py-[4px] px-[8px] cursor-pointer rounded-[8px] border transition-all duration-150 ${mode === 'ams' ? 'border-fm-brand text-[#50e81d]' : 'border-fm-border-focus text-fm-text-primary hover:bg-fm-hover'}`}
+              className={`flex-1 flex items-center justify-center py-[4px] px-[8px] cursor-pointer rounded-[8px] border transition-all duration-150 ${mode === 'ams' ? 'border-fm-brand text-[#ff5b21]' : 'border-fm-border-focus text-fm-text-primary hover:bg-fm-hover'}`}
               onClick={switchToAms}
             ><span className="py-[5px] text-[14px] leading-[22px]">{t('Read from AMS')}</span></div>
           </div>
@@ -2051,7 +2051,7 @@ export function AddEditDialog({
         {mode === 'ams' && (
           <div className="flex flex-col gap-[16px]">
             <div className="flex items-center gap-[6px]">
-              <div className="w-[2px] h-[16px] rounded-[10px] bg-[#50e81d]" />
+              <div className="w-[2px] h-[16px] rounded-[10px] bg-[#ff5b21]" />
               <span className="text-[14px] leading-[22px] text-fm-text-primary">{t('Select Device')}</span>
             </div>
 
@@ -2220,12 +2220,12 @@ export function AddEditDialog({
                             data-testid="ams-slot-checkbox"
                             data-checked={isSelected ? 'true' : 'false'}
                             aria-hidden="true"
-                            className={`absolute top-[4px] right-[4px] size-[14px] rounded-[3px] flex items-center justify-center pointer-events-none transition-colors duration-150 ${isSelected ? 'bg-fm-brand text-white' : 'bg-fm-inner2 border border-fm-border-focus text-transparent'}`}
+                            className={`absolute top-[4px] right-[4px] size-[14px] rounded-[3px] flex items-center justify-center pointer-events-none transition-colors duration-150 ${isSelected ? 'bg-fm-brand text-[#0c0d0f]' : 'bg-fm-inner2 border border-fm-border-focus text-transparent'}`}
                           >
                             <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5.2 4.2 7.4 8.5 2.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
                           </span>
                           )}
-                          <div className={`fm-slot-header-bg text-center py-[2px] text-[11px] leading-[16px] bg-[var(--color-fm-slot-header)] text-[var(--color-fm-slot-header-text)] rounded-t-[6px] ${isSelected ? '!bg-fm-brand !text-white' : ''}`}>{label}</div>
+                          <div className={`fm-slot-header-bg text-center py-[2px] text-[11px] leading-[16px] bg-[var(--color-fm-slot-header)] text-[var(--color-fm-slot-header-text)] rounded-t-[6px] ${isSelected ? '!bg-fm-brand !text-[#0c0d0f]' : ''}`}>{label}</div>
                           <div className="flex gap-[4px] items-center p-[4px]">
                             <div className="size-[40px] shrink-0 flex items-center justify-center">
                               <SpoolColorChip unknown={tray.is_unknown} colorCode={tray.color} colors={tray.colors} colorType={tray.color_type} size={32} />
@@ -2326,7 +2326,7 @@ export function AddEditDialog({
             {/* Section title: 耗材信息 */}
             <div className="flex flex-col gap-[16px]">
               <div className="flex items-center gap-[6px]">
-                <div className="w-[2px] h-[16px] rounded-[10px] bg-[#50e81d]" />
+                <div className="w-[2px] h-[16px] rounded-[10px] bg-[#ff5b21]" />
                 <span className="text-[14px] leading-[22px] text-fm-text-strong">{t('Filament Info')}</span>
               </div>
 
@@ -2447,7 +2447,7 @@ export function AddEditDialog({
                           >{t('Cancel')}</button>
                           <button
                             type="button"
-                            className="h-[28px] px-[14px] rounded-[6px] border-none cursor-pointer text-[12px] leading-[19px] font-medium bg-fm-brand text-white hover:bg-fm-brand-hover"
+                            className="h-[28px] px-[14px] rounded-[6px] border-none cursor-pointer text-[12px] leading-[19px] font-medium bg-fm-brand text-[#0c0d0f] hover:bg-fm-brand-hover"
                             onClick={confirmCustomColor}
                           >{t('OK')}</button>
                         </div>
@@ -2721,7 +2721,7 @@ export function AddEditDialog({
                 data-testid="dialog-confirm"
                 data-batch={isAmsBatch ? 'true' : 'false'}
                 aria-describedby={isValid ? undefined : 'dialog-confirm-tooltip'}
-                className="h-[30px] px-[32px] rounded-[8px] border-none cursor-pointer text-[12px] leading-[19px] font-medium whitespace-nowrap transition-colors duration-150 bg-fm-brand text-white hover:bg-fm-brand-hover disabled:opacity-40 disabled:cursor-default"
+                className="h-[30px] px-[32px] rounded-[8px] border-none cursor-pointer text-[12px] leading-[19px] font-medium whitespace-nowrap transition-colors duration-150 bg-fm-brand text-[#0c0d0f] hover:bg-fm-brand-hover disabled:opacity-40 disabled:cursor-default"
                 disabled={!isValid}
                 onClick={handleSubmit}
               >

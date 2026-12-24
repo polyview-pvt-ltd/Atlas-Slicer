@@ -12,7 +12,7 @@
 #include "slic3r/GUI/DeviceTab/wgtMsgBox.h"
 
 static wxColour s_gray_clr("#B0B0B0");
-static wxColour s_hgreen_clr("#00AE42");
+static wxColour s_hgreen_clr("#FF5B21");
 static wxColour s_red_clr("#D01B1B");
 
 static std::vector<int> a_nozzle_seq = {16, 18, 20, 17, 19, 21};
@@ -54,12 +54,12 @@ void wgtDeviceNozzleRackSelect::CreateGui()
     wxColour tip_bg_clr("#FFF0E0");
     m_title_tips_dynamic = new wgtMsgBox(this);
     m_title_tips_dynamic->SetBackgroundColour(tip_bg_clr);
-    m_title_tips_dynamic->SetBorderColor(wxColour("#FF6F00"));
+    m_title_tips_dynamic->SetBorderColor(wxColour("#C98A00"));
     m_title_tips_dynamic->SetCornerRadius(1);
     m_title_tips_dynamic->SetBorderWidth(1);
     auto text_label = m_title_tips_dynamic->GetTextLabel();
     text_label->SetFont(::Label::Body_12);
-    text_label->SetForegroundColour("#FF6F00");
+    text_label->SetForegroundColour("#C98A00");
     text_label->SetBackgroundColour(tip_bg_clr);
     text_label->SetLabel(_L("Dynamic nozzles are allocated on the current plate. Picking hotend is not supported."));
     text_label->Wrap(FromDIP(300));

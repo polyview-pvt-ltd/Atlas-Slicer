@@ -8,8 +8,10 @@
 #include <boost/nowide/fstream.hpp>
 #include <chrono>
 #include <condition_variable>
+#include <memory>
 #include <mutex>
 #include <nlohmann/json.hpp>
+#include <openssl/evp.h>
 #include <openssl/rand.h>
 #include <thread>
 
@@ -157,6 +159,26 @@ void start()
     }
 }
 
+// SHA-256 of the file's exact bytes, 64 hex digits; empty when it can't be read. ATLAS knows a file of a print set by it.
+static std::string hash_of(const std::string &file)
+{
+    boost::nowide::ifstream f(file, std::ios::binary);
+    std::unique_ptr<EVP_MD_CTX, void (*)(EVP_MD_CTX *)> c(EVP_MD_CTX_new(), [](EVP_MD_CTX *p) { EVP_MD_CTX_free(p); });
+    if (!f || !c || EVP_DigestInit_ex(c.get(), EVP_sha256(), nullptr) != 1) return {};
+    std::vector<char> buf(1 << 20);
+    while (f) {
+        f.read(buf.data(), buf.size());
+        if (f.gcount() > 0 && EVP_DigestUpdate(c.get(), buf.data(), (size_t) f.gcount()) != 1) return {};
+    }
+    unsigned char md[EVP_MAX_MD_SIZE];
+    unsigned int  n = 0;
+    if (!f.eof() || EVP_DigestFinal_ex(c.get(), md, &n) != 1) return {};
+    static const char *digits = "0123456789abcdef";
+    std::string hex;
+    for (unsigned int i = 0; i < n; ++i) { hex += digits[md[i] >> 4]; hex += digits[md[i] & 15]; }
+    return hex;
+}
+
 static json body_of(const Estimate &e)
 {
     json fils = json::array();
@@ -198,6 +220,10 @@ Ticket::Ticket(const Job &job)
             } catch (...) {
                 BOOST_LOG_TRIVIAL(warning) << "ATLAS: the sliced file could not be read";
             }
+            try {
+                const std::string hash = file.empty() ? std::string() : hash_of(file);
+                if (!hash.empty()) found["fileHash"] = hash;
+            } catch (...) {}
             change(id, [&found](json &j) { j["body"].update(found); j["ready"] = true; });
         }).detach();
     } catch (...) {
@@ -217,11 +243,11 @@ void Ticket::heard(const std::string &job_info)
     }
 }
 
-void Ticket::done(bool sent)
+void Ticket::done(bool sent, bool unsure)
 {
     if (m_done) return;
     m_done = true;
-    if (!m_id.empty()) change(m_id, [this, sent](json &j) { j["body"]["state"] = sent ? "sent" : "failed"; j["body"]["jobNo"] = m_number; });
+    if (!m_id.empty()) change(m_id, [this, sent, unsure](json &j) { j["body"]["state"] = unsure ? "unsure" : sent ? "sent" : "failed"; j["body"]["jobNo"] = m_number; });
 }
 
 Ticket::~Ticket() { try { done(false); } catch (...) {} }

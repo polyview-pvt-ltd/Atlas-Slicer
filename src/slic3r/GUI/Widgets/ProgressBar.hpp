@@ -41,8 +41,8 @@ public:
     double   m_radius                     = {7};
     double   m_proportion                 = {0};
     wxColour m_progress_background_colour = {233, 233, 233};
-    wxColour m_progress_colour            = {0, 174, 66};
-    wxColour m_progress_colour_disable    = {255, 111, 0};
+    wxColour m_progress_colour            = {255, 91, 33};
+    wxColour m_progress_colour_disable    = {201, 138, 0};
     wxString m_disable_text;
     
 

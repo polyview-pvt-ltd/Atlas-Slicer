@@ -103,14 +103,14 @@ MediaFilePanel::MediaFilePanel(wxWindow * parent)
         b->SetPaddingSize({10, 6});
         b->SetCanFocus(false);
     }
-    m_button_delete->SetBorderColorNormal(wxColor("#FF6F00"));
-    m_button_delete->SetTextColorNormal(wxColor("#FF6F00"));
+    m_button_delete->SetBorderColorNormal(wxColor("#C98A00"));
+    m_button_delete->SetTextColorNormal(wxColor("#C98A00"));
     m_button_management->SetBorderWidth(0);
-    m_button_management->SetBackgroundColorNormal(wxColor("#00AE42"));
+    m_button_management->SetBackgroundColorNormal(wxColor("#FF5B21"));
     m_button_management->SetTextColorNormal(*wxWHITE);
     m_button_management->Enable(false);
     m_button_select_all->SetBorderWidth(0);
-    m_button_select_all->SetBackgroundColorNormal(wxColor("#00AE42"));
+    m_button_select_all->SetBackgroundColorNormal(wxColor("#FF5B21"));
     m_button_select_all->SetTextColorNormal(*wxWHITE);
     m_button_select_all->Enable(false);
 

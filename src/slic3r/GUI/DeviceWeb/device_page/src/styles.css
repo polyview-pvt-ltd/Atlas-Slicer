@@ -15,8 +15,8 @@
   --color-fm-text-secondary: rgba(255,255,255,0.6);
   --color-fm-text-detail: rgba(255,255,255,0.4);
   --color-fm-text-gray: rgba(255,255,255,0.2);
-  --color-fm-brand: #2cad00;
-  --color-fm-brand-hover: #34c400;
+  --color-fm-brand: #ff5b21;
+  --color-fm-brand-hover: #e04a12;
   --color-fm-danger: #e04040;
   --color-fm-warning: #ed7417;
   /* Inset ring for light spool colours. */
@@ -42,8 +42,8 @@
   --color-fm-text-secondary: rgba(0,0,0,0.55);
   --color-fm-text-detail: rgba(0,0,0,0.35);
   --color-fm-text-gray: rgba(0,0,0,0.18);
-  --color-fm-brand: #2cad00;
-  --color-fm-brand-hover: #34c400;
+  --color-fm-brand: #ff5b21;
+  --color-fm-brand-hover: #e04a12;
   --color-fm-danger: #d32f2f;
   --color-fm-warning: #e65100;
   --color-fm-chip-ring: rgba(0,0,0,0.18);
@@ -83,8 +83,8 @@
      picker cards, empty state). */
   --ams-surface-subtle: #f7f7f7;
   --ams-surface-muted: #f2f2f2;
-  --ams-batch-state-running-bg: rgba(0, 174, 66, 0.08);
-  --ams-batch-state-running-border: rgba(0, 174, 66, 0.28);
+  --ams-batch-state-running-bg: rgba(255, 91, 33, 0.08);
+  --ams-batch-state-running-border: rgba(255, 91, 33, 0.28);
   --ams-batch-state-failed-bg: rgba(217, 80, 71, 0.08);
   --ams-batch-state-failed-border: rgba(217, 80, 71, 0.28);
 
@@ -120,8 +120,8 @@
   --ams-index-bg: #dbdbdb;
 
   /* Brand / Status (kept as raw hues; dark mode lifts brightness) */
-  --ams-brand: #00ae42;
-  --ams-text-on-brand: #ffffff;
+  --ams-brand: #FF5B21;
+  --ams-text-on-brand: #0c0d0f;
   --ams-route-active: #7a75ff;
   --ams-route-inactive: #c2c2c2;
   --ams-temp-heating: #f09a17;
@@ -133,9 +133,9 @@
   --ams-success: #50a90b;
   --ams-success-bg: #f5ffe6;
   /* Brand wash behind small badges (auto-refill "manual" tag). */
-  --ams-brand-tint: rgba(0, 174, 66, 0.1);
+  --ams-brand-tint: rgba(255, 91, 33, 0.1);
   /* Lighter brand wash filling a hovered / selected card. */
-  --ams-brand-wash: rgba(0, 174, 66, 0.06);
+  --ams-brand-wash: rgba(255, 91, 33, 0.06);
   /* Warning wash behind informational banners. */
   --ams-notice-bg: rgba(237, 116, 23, 0.08);
   --ams-debug-btn-text: #9a5a00;
@@ -185,8 +185,8 @@
   --ams-manual-card-bg: rgba(255, 255, 255, 0.06);
   --ams-surface-subtle: rgba(255, 255, 255, 0.04);
   --ams-surface-muted: rgba(255, 255, 255, 0.06);
-  --ams-batch-state-running-bg: rgba(52, 196, 0, 0.16);
-  --ams-batch-state-running-border: rgba(52, 196, 0, 0.4);
+  --ams-batch-state-running-bg: rgba(255, 91, 33, 0.16);
+  --ams-batch-state-running-border: rgba(255, 91, 33, 0.4);
   --ams-batch-state-failed-bg: rgba(255, 107, 94, 0.16);
   --ams-batch-state-failed-border: rgba(255, 107, 94, 0.4);
 
@@ -219,7 +219,7 @@
   --ams-index-bg: rgba(255, 255, 255, 0.18);
 
   /* Brand / Status (lift brightness for legibility on dark) */
-  --ams-brand: #34c400;
+  --ams-brand: #ff5b21;
   --ams-route-active: #8e89ff;
   --ams-route-inactive: rgba(255, 255, 255, 0.3);
   --ams-temp-heating: #ff9c3d;
@@ -230,8 +230,8 @@
   --ams-error: #ff6b5e;
   --ams-success: #34c400;
   --ams-success-bg: rgba(52, 196, 0, 0.16);
-  --ams-brand-tint: rgba(52, 196, 0, 0.16);
-  --ams-brand-wash: rgba(52, 196, 0, 0.12);
+  --ams-brand-tint: rgba(255, 91, 33, 0.16);
+  --ams-brand-wash: rgba(255, 91, 33, 0.12);
   --ams-notice-bg: rgba(255, 156, 61, 0.16);
   --ams-debug-btn-text: #ffb763;
   --ams-debug-btn-bg: rgba(255, 159, 26, 0.16);

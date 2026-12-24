@@ -228,7 +228,7 @@ export function DetailDialog({ open, spool, filteredSpools, onClose, onEdit, onN
 
         {/* Footer */}
         <div className="flex items-center justify-end px-6 py-3 border-t border-fm-border">
-          <button data-testid="detail-dialog-edit" className="inline-flex items-center gap-1 h-[30px] px-8 rounded-lg border-none cursor-pointer text-xs whitespace-nowrap transition-colors duration-150 bg-fm-brand text-white font-medium hover:bg-fm-brand-hover" onClick={() => onEdit(spool)}>{t('Edit Filament Info')}</button>
+          <button data-testid="detail-dialog-edit" className="inline-flex items-center gap-1 h-[30px] px-8 rounded-lg border-none cursor-pointer text-xs whitespace-nowrap transition-colors duration-150 bg-fm-brand text-[#0c0d0f] font-medium hover:bg-fm-brand-hover" onClick={() => onEdit(spool)}>{t('Edit Filament Info')}</button>
         </div>
       </div>
     </div>

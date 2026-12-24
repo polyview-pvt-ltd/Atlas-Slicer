@@ -63,7 +63,7 @@ protected:
         const wxSize arrow = m_chevron.GetBmpSize();
 
         dc.SetFont(GetFont());
-        dc.SetTextForeground(ThemeColor::BrandGreen);
+        dc.SetTextForeground(StateColor::darkModeColorFor(ThemeColor::BrandText));
         // wxWindow::GetLabel, as TextInput::render reads it: ComboBox::GetLabel would answer from
         // the hidden text control instead once this stopped being a read-only combo.
         const wxString label = wxWindow::GetLabel();

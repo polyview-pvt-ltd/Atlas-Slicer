@@ -27,7 +27,7 @@ public:
     Ticket(const Ticket &) = delete;
     Ticket &operator=(const Ticket &) = delete;
     void heard(const std::string &job_info); // what Bambu says about the job it made: its number is in it
-    void done(bool sent);
+    void done(bool sent, bool unsure = false); // unsure: the printer has the job but didn't say that it started
 
 private:
     std::string m_id, m_number;

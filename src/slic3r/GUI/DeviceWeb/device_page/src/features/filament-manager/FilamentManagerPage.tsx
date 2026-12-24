@@ -427,7 +427,7 @@ export function FilamentManagerPage() {
                 <button
                   data-testid="filament-group-toggle"
                   data-grouped={grouped ? 'true' : 'false'}
-                  className={`inline-flex items-center gap-1 h-[30px] px-3 rounded-lg border-none text-xs whitespace-nowrap transition-colors duration-150 bg-fm-inner text-fm-text-primary border border-fm-border-focus/50 hover:bg-fm-hover ${grouped ? '!bg-[rgba(44,173,0,0.08)] !border-fm-brand !text-[#50e81d]' : ''} ${!isLoggedIn ? 'opacity-40 cursor-not-allowed hover:bg-fm-inner' : 'cursor-pointer'}`}
+                  className={`inline-flex items-center gap-1 h-[30px] px-3 rounded-lg border-none text-xs whitespace-nowrap transition-colors duration-150 bg-fm-inner text-fm-text-primary border border-fm-border-focus/50 hover:bg-fm-hover ${grouped ? '!bg-[rgba(255,91,33,0.08)] !border-fm-brand !text-[#ff5b21]' : ''} ${!isLoggedIn ? 'opacity-40 cursor-not-allowed hover:bg-fm-inner' : 'cursor-pointer'}`}
                   onClick={() => setGrouped(!grouped)}
                   disabled={!isLoggedIn}
                 >
@@ -481,8 +481,8 @@ export function FilamentManagerPage() {
                   data-testid="filament-add"
                   className={`inline-flex items-center gap-1 h-[30px] px-3 rounded-lg border-none text-xs whitespace-nowrap transition-colors duration-150 font-medium ${
                     isLoggedIn
-                      ? 'cursor-pointer bg-fm-brand text-white hover:bg-fm-brand-hover'
-                      : 'cursor-not-allowed bg-fm-brand/40 text-white/70'
+                      ? 'cursor-pointer bg-fm-brand text-[#0c0d0f] hover:bg-fm-brand-hover'
+                      : 'cursor-not-allowed bg-fm-brand/40 text-[#0c0d0f]/70'
                   }`}
                   disabled={!isLoggedIn}
                   onClick={handleOpenAddDialog}

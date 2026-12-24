@@ -875,7 +875,7 @@ void PrintJob::process()
             return;
         }
     }
-    if (atlas_ticket) atlas_ticket->done(result >= 0 || atlas_unsure); // ATLAS
+    if (atlas_ticket) atlas_ticket->done(result >= 0, atlas_unsure); // ATLAS
 
     if (result < 0) {
         curr_percent = -1;

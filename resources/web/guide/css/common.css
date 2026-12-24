@@ -73,7 +73,7 @@ body
 {
 	font-size:28px;
 	line-height: 28px;
-	color: #00AE42;
+	color: #B93A09;
 	padding: 0px 10mm;
 }
 
@@ -116,9 +116,9 @@ body
 	padding: 3mm 9mm;
 	font-size: 14px;
 	text-align: center;
-	background-color: #00AE42;
+	background-color: #FF5B21;
 	border-radius: 16px;
-	color: #fff;
+	color:#0C0D0F;
 	cursor: pointer;
 	margin-left: 10px;
 }
@@ -168,9 +168,9 @@ body
 	padding: 2px 4mm;
 	font-size: 14px;
 	text-align: center;
-	background-color: #00AE42;
+	background-color: #FF5B21;
 	border-radius: 6px;
-	color: #fff;
+	color:#0C0D0F;
 	cursor: pointer;
 	display: inline-block;
 }
@@ -183,7 +183,7 @@ body
 /*---HyperLink---*/
 .HyperLink
 {
-	color: #00AE42;
+	color: #B93A09;
 	text-decoration: underline;
     font-weight: 700;
 	cursor: pointer;

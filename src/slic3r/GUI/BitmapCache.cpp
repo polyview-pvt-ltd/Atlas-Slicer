@@ -359,8 +359,10 @@ wxBitmap* BitmapCache::load_svg(const std::string &light_bitmap_name, unsigned t
         replaces["\"#F1F1F1\""] = "\"#36363B\"";
         replaces["\"#DBDBDB\""] = "\"#4A4A51\"";
     }
-    if (!new_color.empty())
+    if (!new_color.empty()) {
         replaces["\"#00AE42\""] = "\"" + new_color + "\"";
+        replaces["\"#FF5B21\""] = "\"" + new_color + "\""; // ATLAS: our accent
+    }
 
      NSVGimage *image = nullptr;
     if (strstr(bitmap_name.c_str(), "printer_thumbnail") == NULL) {

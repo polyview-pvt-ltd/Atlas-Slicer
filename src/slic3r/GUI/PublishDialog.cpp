@@ -87,15 +87,15 @@ PublishDialog::PublishDialog(Plater *plater)
 
     m_btn_cancel = new Button(this, _L("Cancel"));
     m_progress_sizer->Add(m_btn_cancel, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(5));
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(27, 136, 68), StateColor::Pressed),
-                            std::pair<wxColour, int>(wxColour(61, 203, 115), StateColor::Hovered),
+    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(224, 74, 17), StateColor::Pressed),
+                            std::pair<wxColour, int>(wxColour(224, 74, 18), StateColor::Hovered),
                             std::pair<wxColour, int>(wxColour(255, 255, 255), StateColor::Normal));
     StateColor text_color(std::pair<wxColour, int>(wxColour(255, 255, 255), StateColor::Pressed),
                           std::pair<wxColour, int>(wxColour(255, 255, 255), StateColor::Hovered),
                           std::pair<wxColour, int>(TEXT_LIGHT_GRAY, StateColor::Normal));
     m_btn_cancel->SetFont(Label::Body_12);
     m_btn_cancel->SetBackgroundColor(btn_bg_green);
-    m_btn_cancel->SetBorderColor(wxColour(0, 174, 66));
+    m_btn_cancel->SetBorderColor(wxColour(255, 91, 33));
     m_btn_cancel->SetTextColor(text_color);
     m_btn_cancel->SetSize(wxSize(FromDIP(60), FromDIP(20)));
     m_btn_cancel->SetMinSize(wxSize(FromDIP(60), FromDIP(20)));
@@ -113,7 +113,7 @@ PublishDialog::PublishDialog(Plater *plater)
     m_text_errors = new wxStaticText(this, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, 0);
     m_text_errors->Wrap(-1);
     m_text_errors->SetFont(Label::Body_12);
-    m_text_errors->SetForegroundColour(wxColour(255, 111, 0));
+    m_text_errors->SetForegroundColour(wxColour(201, 138, 0));
     m_bottom_sizer->Add(m_text_errors, 1, wxALL, 0);
 
     m_main_sizer->Add(m_bottom_sizer, 0, wxEXPAND, 0);
